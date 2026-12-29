@@ -13,6 +13,7 @@ Tested on a PC with a simulated scale and with the original drivers of GaggiMate
 - **Sleep with the machine:** two minutes after the machine was switched off, if nobody uses the scale (menu, on by default).
 - **Bluetooth off:** the radio is not started at all. Board C then also sleeps between the measurements on battery.
 - A tare of the machine resets the timer, unless it was started by hand.
+- Fix: the zero at switch-on also waits for a steady load when the start takes longer than a second (load cells at 10 SPS).
 - New serial commands for the settings, loop times in `info`.
 
 ## 1.1.0 – 2026-12-28

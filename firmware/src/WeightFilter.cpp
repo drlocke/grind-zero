@@ -165,7 +165,6 @@ bool WeightFilter::feed(int32_t raw, uint32_t ms) {
         for (int i = 0; i < MAXW; ++i) t_[i] -= 600.0f;
         t0ms_ += 600000;
     }
-    lastMs_ = ms;
     const float t = (ms - t0ms_) / 1000.0f;
     const float g = (float)((humFree(raw) - offset_) / factor_);
 
@@ -261,6 +260,8 @@ bool WeightFilter::feed(int32_t raw, uint32_t ms) {
 
     // Tare: use the whole steady window (best estimate); give up waiting after 1 s.
     if (tarePending_) {
+        if (tareNew_) tareSince_ = ms;
+        tareNew_ = false;
         const bool waited = (ms - tareSince_) >= TARE_WAIT_MS;
         if (steady || waited) {
             shift(-value);

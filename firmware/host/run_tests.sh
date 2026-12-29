@@ -22,7 +22,13 @@ driver() {  # name, repository, version
 }
 simulation() {
     $CXX -std=c++20 -O1 -w $SAN -DARDUINO=1 -DGZ_BOARD_C=1 -Ihost/sim -Ihost/fake -Iinclude host/sim.cpp src/BleScale.cpp \
-        src/Buttons.cpp src/Ui.cpp src/WeightFilter.cpp -o "$W/sim" && "$W/sim" > "$W/sim_screens.txt" 2> "$W/simulation.log"
+        src/Buttons.cpp src/Ui.cpp src/WeightFilter.cpp -o "$W/sim" || return 1
+    for seed in 1 2 3 4 5 6 7 8; do  # different noise
+        "$W/sim" $seed > "$W/sim_screens_$seed.txt" 2> "$W/simulation_$seed.log" &
+    done
+    wait
+    cat "$W"/simulation_?.log > "$W/simulation.log"
+    [ "$(grep -c 'ALL PASS' "$W/simulation.log")" = 8 ]
 }
 run() { n=$1; shift; if "$@" 2> "$W/$n.err"; then echo "PASS  $n"; else echo "FAIL  $n"; echo "$n" >> "$W/failed"; fi; }
 
@@ -36,6 +42,6 @@ run driver_gaggimate driver gaggimate https://github.com/gaggimate/esp-arduino-b
 run driver_gaggiuino driver gaggiuino https://github.com/Zer0-bit/esp-arduino-ble-scales ee17c40 &
 wait
 if [ -f "$W/failed" ]; then
-    while read -r n; do echo "== $n"; cat "$W/$n.err"; tail -30 "$W/$n.log" 2>/dev/null; done < "$W/failed"; exit 1
+    while read -r n; do echo "== $n"; cat "$W/$n.err"; grep -aE "FAIL|ERROR|runtime error" "$W/$n.log"; tail -30 "$W/$n.log" 2>/dev/null; done < "$W/failed"; exit 1
 fi
 echo "ALL PASS (logs in $W)"

@@ -43,7 +43,7 @@ public:
     const Out &out() const { return out_; }
 
     // Zero the scale. With `waitStable` it waits (max 1 s) for a steady load.
-    void requestTare() { tarePending_ = true; tareSince_ = lastMs_; }
+    void requestTare() { tarePending_ = tareNew_ = true; }
     bool tarePending() const { return tarePending_; }
 
     // Set the factor so that the current (steady) load reads `grams`.
@@ -85,8 +85,8 @@ private:
     float sigma_ = 0.03f;
     bool autoZero_ = true;
     bool tarePending_ = false;
+    bool tareNew_ = false;  // the wait starts with the next sample
     uint32_t tareSince_ = 0;
-    uint32_t lastMs_ = 0;
     uint32_t t0ms_ = 0;
     uint32_t stableSinceMs_ = 0;
     Out out_;
