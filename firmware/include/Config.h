@@ -5,7 +5,7 @@
 // pcb/design_c/circuit.py (docs/VARIANT_C_CONCEPT.md, section 2).
 #pragma once
 
-#define GZ_FW_VERSION "1.2.0"
+#define GZ_FW_VERSION "1.2.1"
 #define GZ_BASE_VERSION "WeighMyBru2 2.2.1"
 
 #ifdef GZ_BOARD_C
@@ -50,8 +50,17 @@
 // --- pins (SuperMini HW-747 and XIAO ESP32S3 use the same GPIO numbers) ----
 #define PIN_HX711_DOUT 5
 #define PIN_HX711_SCK 6
-#define PIN_BTN_TARE 4    // TTP223 "Tara", active HIGH
-#define PIN_BTN_POWER 3   // TTP223 "Power" (timer / sleep), active HIGH
+// Touch keys TTP223, active HIGH. 1 = the two keys exchanged.
+#ifndef GZ_KEYS_SWAPPED
+#define GZ_KEYS_SWAPPED 0
+#endif
+#if GZ_KEYS_SWAPPED
+#define PIN_BTN_TARE 3
+#define PIN_BTN_POWER 4
+#else
+#define PIN_BTN_TARE 4
+#define PIN_BTN_POWER 3   // timer / sleep / wake
+#endif
 #define PIN_BATTERY 7     // 100k/100k divider from the switched battery
 #define PIN_I2C_SDA 8
 #define PIN_I2C_SCL 9
@@ -60,6 +69,11 @@
 #endif
 #define I2C_HZ 800000  // SSD1306 is rated 400 kHz but these modules run fine faster
 #endif
+
+// Shown by "info"; tools/package_release.py looks for it in the finished file.
+#define GZ_STR_(x) #x
+#define GZ_STR(x) GZ_STR_(x)
+#define GZ_KEYS_INFO "keys: T=GPIO" GZ_STR(PIN_BTN_TARE) " P=GPIO" GZ_STR(PIN_BTN_POWER)
 
 // --- display -------------------------------------------------------------
 #ifndef GZ_DISPLAY_FLIP

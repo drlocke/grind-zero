@@ -2,6 +2,14 @@
 
 Firmware versions. The versions of enclosure and board are in [docs/VERSIONS.md](docs/VERSIONS.md).
 
+## 1.2.1 – 2026-12-29
+
+Works like 1.2.0. Not yet run on a real scale.
+
+- **Swapped touch keys:** every board also gets a firmware with T and the bean exchanged. Choose it in the web flasher under *Touch keys*
+  (packages `…_swapped.zip`).
+- `info` on the serial console shows the pins of both keys.
+
 ## 1.2.0 – 2026-12-29
 
 Tested on a PC with a simulated scale and with the original drivers of GaggiMate and Gaggiuino. Not yet run on a real scale.

@@ -512,6 +512,7 @@ void printInfo() {
                   settings.screenOffS, settings.decimals, settings.bright, screenOff ? "off" : "on");
     Serial.printf("          timer=%d summary=%d dose=%.1f links=%d msleep=%d\n", settings.autoTimer, settings.summary,
                   RATIOS[settings.dose], settings.links, settings.machineSleep);
+    Serial.println(GZ_KEYS_INFO);
     Serial.printf("loop: %lu us on average, %lu us at most (since the last info)\n",
                   (unsigned long)(loopCount ? loopSumUs / loopCount : 0), (unsigned long)loopMaxUs);
     loopMaxUs = loopSumUs = loopCount = 0;
