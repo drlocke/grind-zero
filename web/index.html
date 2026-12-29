@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Grind Zero – flash the firmware</title>
+<meta name="description" content="Install the firmware of the Grind Zero espresso scale from the browser.">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="style.css">
+<script type="module" src="vendor/esp-web-tools/install-button.js"></script>
+<script type="module" src="app.js"></script>
+</head>
+<body>
+<header>
+  <a class="brand" href="https://github.com/drlocke/grind-zero"><img src="favicon.svg" alt="" width="36" height="36"> Grind Zero</a>
+  <nav>
+    <a href="https://github.com/drlocke/grind-zero/blob/main/docs/BUILD_GUIDE.md">Build guide</a>
+    <a href="https://github.com/drlocke/grind-zero/blob/main/docs/VERSIONS.md">Versions</a>
+    <a href="https://github.com/drlocke/grind-zero">Source</a>
+  </nav>
+</header>
+
+<main>
+  <section class="intro">
+    <div>
+      <h1>Flash your scale</h1>
+      <p>Plug the scale into this computer by USB-C, choose the board and install. It takes about a minute.
+        Your calibration and settings stay.</p>
+    </div>
+    <img src="scale.png" alt="Grind Zero, the flat version: weighing plate with a display strip in front of it" width="1100" height="847">
+  </section>
+
+  <form id="form" autocomplete="off">
+    <fieldset>
+      <legend>Board</legend>
+      <div class="boards">
+        <label><input type="radio" name="board" value="board_c" checked>
+          <span><b>Board C</b><small>ESP32-C3. The current scale</small></span></label>
+        <label><input type="radio" name="board" value="supermini">
+          <span><b>SuperMini</b><small>ESP32-S3, 4 MB, wired by hand</small></span></label>
+        <label><input type="radio" name="board" value="xiao">
+          <span><b>XIAO ESP32S3</b><small>8 MB, same pins as the SuperMini</small></span></label>
+      </div>
+      <p class="note warn" id="board-note" hidden></p>
+    </fieldset>
+
+    <div class="field">
+      <label for="version">Firmware version</label>
+      <select id="version" disabled><option>Loading …</option></select>
+      <p class="note" id="version-note" aria-live="polite"></p>
+    </div>
+
+    <div class="panel">
+      <div class="oled" aria-hidden="true"><span id="oled">-.-.-</span></div>
+      <esp-web-install-button id="install">
+        <button type="button" slot="activate" id="go" disabled>Connect and install</button>
+        <p slot="unsupported">This browser cannot reach USB devices. Open the page in <b>Chrome</b> or <b>Edge</b> on a computer.</p>
+        <p slot="not-allowed">Open this page over https to use USB.</p>
+      </esp-web-install-button>
+    </div>
+    <p class="note" id="manual"></p>
+  </form>
+
+  <section class="help">
+    <h2>What happens next</h2>
+    <ol>
+      <li>The browser lists the USB devices. Choose <b>USB JTAG/serial debug unit</b>.</li>
+      <li>Choose <b>Install Grind Zero</b>. You are asked whether to erase the device:
+        <b>leave it unticked to keep your calibration.</b> Tick it for a board that had other firmware before.</li>
+      <li>When it is done, the scale starts by itself. New board? Calibrate it:
+        hold both keys for 1.2 s and go to <b>CALIBRATE</b>.</li>
+    </ol>
+
+    <h2>If the scale is not in the list</h2>
+    <ul>
+      <li>Use a USB cable that carries data. Many charging cables do not.</li>
+      <li>Wake the scale. Its USB port is gone while it sleeps.</li>
+      <li>Close other programs that use the port, such as a serial monitor.</li>
+      <li>SuperMini and XIAO: hold <b>BOOT</b>, tap <b>RESET</b>, let go of <b>BOOT</b>, then try again.</li>
+    </ul>
+  </section>
+</main>
+
+<footer>
+  <p>Based on <a href="https://github.com/031devstudios/weighmybru2">WeighMyBru²</a> by 031devstudios. Licensed under
+    <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/">CC BY-NC-SA 4.0</a>, not for commercial use.
+    Installer: <a href="https://github.com/esphome/esp-web-tools">ESP Web Tools</a>. This page sets no cookies and collects nothing.</p>
+  <p>by DrLocke</p>
+</footer>
+</body>
+</html>
