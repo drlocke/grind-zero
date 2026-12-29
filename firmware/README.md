@@ -191,6 +191,7 @@ sh host/run_tests.sh
 | `shot_test.cpp` | Auto timer and dose with 720 simulated shots: flows, cups, dripping, noise |
 | `sim.cpp` | The whole firmware with a simulated HX711, keys, battery, Bluetooth and sleep: speed of the loop, menus, all settings |
 | `ble_driver_test.cpp` | The original scale drivers of GaggiMate and Gaggiuino (fetched, MIT license) against `BleScale.cpp`: find, connect, weights, tare, reconnect, machine and phone at once |
+| `record.cpp` | Records the display while whole stories run in the simulation: `sh host/record.sh` writes the GIFs of the README and `web/media/display.json` |
 | `preview.cpp` | Draws all screens; `tools/render_preview.py` (needs Pillow) turns them into pictures |
 
 `fb` on the serial console prints the current frame in the format of the preview, so real screenshots can be rendered the same way.

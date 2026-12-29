@@ -14,6 +14,7 @@ static uint32_t nextConversionMs = 0, conversions = 0, missed = 0, lightMs = 0;
 static Canvas screen;
 static bool screenOn = false;
 static int frames = 0;
+static std::function<void()> onFrame;  // for host/record.cpp
 static std::mt19937 rng(7);
 static ScaleEngine *engine = nullptr;
 static std::function<void()> scaleRead;
@@ -71,6 +72,7 @@ bool Oled::show(const Canvas &c) {
     if (!memcmp(&screen, &c, sizeof c)) return false;
     ++frames;
     screen = c;
+    if (onFrame) onFrame();
     delay(7);  // 512 bytes at 800 kHz
     return true;
 }
@@ -148,6 +150,7 @@ struct Machine {  // what GaggiMate and Gaggiuino do
     }
 };
 
+#ifndef SIM_NO_MAIN  // host/record.cpp has its own stories
 int main(int argc, char **argv) {
     if (argc > 1) rng.seed(atoi(argv[1]));  // other noise
     fprintf(stderr, "-- defaults\n");
@@ -346,3 +349,4 @@ int main(int argc, char **argv) {
     fprintf(stderr, "%d checks\n%s\n", checks, failed ? "FAILED" : "ALL PASS");
     return failed != 0;
 }
+#endif
