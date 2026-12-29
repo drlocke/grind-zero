@@ -57,8 +57,8 @@ Textured PEI plate, 0.4 mm nozzle, 0.2 mm layers, **slicer supports off** (they 
 | J6 (printed TARE) | **Touch key P** (under the bean) | VCC, G, TARE = I/O |
 | J4 | Battery | **+ is the pin nearer to the front edge** (antenna side) |
 
-- The keys are crossed on purpose: short wires, away from the antenna. The firmware knows this. For keys wired as printed, build it with
-  `-DGZ_KEYS_SWAPPED=0`.
+- The keys are crossed on purpose: short wires, away from the antenna. The standard firmware knows this. For keys wired as printed, choose
+  *Touch keys: Swapped* in the web flasher.
 - The colours of the load cell are those of the tested donor scale. If the weight counts down when you load the plate, swap A+ and A−.
 
 4. Connect USB, **no battery yet**, and flash the firmware (next section).
@@ -70,7 +70,11 @@ Textured PEI plate, 0.4 mm nozzle, 0.2 mm layers, **slicer supports off** (they 
 ## 4. Flash the firmware
 
 **In the browser:** open the **[Grind Zero flasher](https://drlocke.github.io/grind-zero/)** in Chrome or Edge on a computer, connect the scale by
-USB-C, choose *Board C* and press *Connect*. A new board starts without a battery as soon as USB is plugged in.
+USB-C, choose *Board C* and press *Connect and install*. A new board starts without a battery as soon as USB is plugged in.
+
+- *Touch keys*: **Standard** for keys wired as in the table above, **Swapped** for keys wired as printed on the board.
+- *Erase device*: tick it only if the board had other firmware before. Unticked, calibration and settings stay.
+- Updating later works the same way, the scale stays closed. Make the same choice for the keys.
 
 **From source:** see [firmware/README.md](../firmware/README.md#build-and-flash).
 
@@ -105,6 +109,7 @@ The scale announces itself as `WeighMyBru GRIND ZERO` because these programs kno
 | | |
 |---|---|
 | Browser finds no board | Use a USB cable with data wires. If the scale sleeps, wake it with the bean key |
+| T starts the timer and the bean tares | The keys are wired the other way round: flash again with *Touch keys: Swapped* (or back to *Standard*) |
 | Display stays dark | Swap SDA and SCL? Check VCC and G |
 | Weight jumps or drifts | Load cell wires twisted together and away from the battery wires? Nothing touches the plate all round? |
 | Weight is wrong | Calibrate, with the scale standing on its own feet |

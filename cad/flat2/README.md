@@ -91,7 +91,7 @@ object name. On the plate from left to right: stopper plug 2.4 / 2.5 / 2.6 mm (r
 - The test pads on the back of the board (BOOT, EN, ...) face the roof and are not reachable once it is mounted.
 - `../flat1/sleeve` belongs to the first design; flat2 has its own sleeve.
 - **Wiring of the keys:** crossed on purpose, key T to J7 (pad PWR), key P to J6 (pad TARE): short wires, away from the antenna. Needs the firmware with
-  `GZ_KEYS_SWAPPED` 1 (default since 2026-12-23); both keys confirmed on a board C. `SWAP` in `tools/make_guide_flat2.py` has to match.
+  `GZ_KEYS_SWAPPED` 1 (default since 2026-12-23, *Touch keys: Standard* in the web flasher); both keys confirmed on a board C. `SWAP` in `tools/make_guide_flat2.py` has to match.
 - Wire lengths and wire routes in the assembly guide are assumptions.
 
 ## Checks

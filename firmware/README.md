@@ -136,7 +136,7 @@ ESP32-C3-WROOM-02-N4, pins from `pcb/design_c/circuit.py`. Differences to the Su
 - `GZ_DISPLAY_FLIP` is 0 (flat enclosure, display pins on the left).
 - `GZ_KEYS_SWAPPED` is 1 (since 2026-12-23): key T on J7 (GPIO4, pad printed PWR), key P on J6 (GPIO3, pad printed TARE).
   In the flat2 enclosure this keeps the key wires short and away from the antenna. For keys wired as printed on the board,
-  build with `-DGZ_KEYS_SWAPPED=0`. Both keys confirmed on the second board C on 2026-12-23.
+  use `env:board_c_swapped` (*Swapped* in the web flasher). Both keys confirmed on the second board C on 2026-12-23.
 - No automatic flash writes while the slide switch is OFF and USB is absent.
 
 Still open from the checklist in `docs/VARIANT_C_CONCEPT.md` section 12: 32 kHz crystal as sleep
@@ -162,12 +162,18 @@ RTC memory and printed at start-up ("previous boot: ...").
 
 ## Build and flash
 
+The easy way is the **[web flasher](https://drlocke.github.io/grind-zero/)**: board, keys and version by mouse click, nothing to install.
+From source, with [PlatformIO](https://platformio.org):
+
 ```
 pio run -e supermini
 pio run -e supermini -t upload    # battery switch OFF first (provisional wiring!)
 pio run -e board_c -t upload      # board C: own power path, the battery may stay connected
 pio run -e xiao -t upload         # XIAO ESP32S3
 ```
+
+`board_c_swapped`, `supermini_swapped` and `xiao_swapped` are the same builds with the two keys exchanged. `info` on the serial console
+shows which pins the installed firmware uses.
 
 The partition table is the WeighMyBru² one, so the NVS (calibration) is kept.
 

@@ -63,8 +63,9 @@ ESP32-C3 module.
 
 | Version | Board C | SuperMini / XIAO ESP32-S3 | Notes |
 |---|---|---|---|
-| **1.2.0** | yes | yes | Auto timer, summary, dose mode, two links, sleep with the machine, Bluetooth off. Tested on a PC, not yet on a real scale |
+| **1.2.1** | yes | yes | Like 1.2.0, also available with swapped touch keys. Tested on a PC, not yet on a real scale |
+| 1.2.0 | yes | yes | Auto timer, summary, dose mode, two links, sleep with the machine, Bluetooth off. Tested on a PC, not yet on a real scale |
 | 1.1.0 | yes | yes | Gaggiuino. Not released |
 | 1.0.0 | yes, tested with GaggiMate | yes | First version. Not released |
 
-All changes: [CHANGELOG.md](../CHANGELOG.md).
+Install any released version with the [web flasher](https://drlocke.github.io/grind-zero/). All changes: [CHANGELOG.md](../CHANGELOG.md).

@@ -8,8 +8,9 @@
 Built around the plate and load cell of a cheap pocket scale, a 3D-printed enclosure and a small custom board.
 Made for the Rancilio Silvia V6, usable under any machine with little space.
 
-**[Build guide](docs/BUILD_GUIDE.md)** · **[Flash the firmware in the browser](https://drlocke.github.io/grind-zero/)** ·
-**[All versions compared](docs/VERSIONS.md)** · **[Assembly in pictures (PDF)](cad/flat2/ASSEMBLY_GUIDE.pdf)**
+### ⚡ [Flash it in the browser: drlocke.github.io/grind-zero](https://drlocke.github.io/grind-zero/)
+
+**[Build guide](docs/BUILD_GUIDE.md)** · **[Assembly in pictures (PDF)](cad/flat2/ASSEMBLY_GUIDE.pdf)** · **[All versions compared](docs/VERSIONS.md)**
 
 ## What it does
 
@@ -25,6 +26,27 @@ Made for the Rancilio Silvia V6, usable under any machine with little space.
 
 ![Screens](firmware/img/new_screens_1.2.png)
 
+## Flash the firmware in the browser
+
+No toolchain, no command line: the **[Grind Zero web flasher](https://drlocke.github.io/grind-zero/)** installs and updates the firmware over USB-C
+in about a minute.
+
+[![The web flasher: choose board, touch keys and firmware version](docs/img/web_flasher.png)](https://drlocke.github.io/grind-zero/)
+
+1. Open **<https://drlocke.github.io/grind-zero/>** in Chrome or Edge on a computer (Firefox, Safari and phones cannot reach the USB port).
+2. Plug in the scale with a USB-C **data** cable. SuperMini: battery off first.
+3. Choose board, keys and version, press **Connect and install** and pick *USB JTAG/serial debug unit*.
+
+| You can choose | |
+|---|---|
+| Board | Board C (the current scale), SuperMini or XIAO ESP32S3 |
+| Touch keys | **Standard** or **swapped**: if T and the bean do each other's job, install again with *Swapped*. No soldering needed |
+| Firmware version | The latest one is preselected, older ones stay available |
+
+Calibration and settings survive an update as long as you leave *Erase device* unticked. New scale? [Calibrate it](docs/BUILD_GUIDE.md#6-calibrate) once.
+Prefer the command line? Every [release](https://github.com/drlocke/grind-zero/releases) has the files for `esptool`, and
+[firmware/README.md](firmware/README.md#build-and-flash) shows how to build from source.
+
 ## Which version should I build?
 
 **The flat version 2 with board C.** It is the newest version and the one that is built and tested.
@@ -34,7 +56,7 @@ The older ones are kept for reference; [docs/VERSIONS.md](docs/VERSIONS.md) show
 |---|---|---|
 | Enclosure | **flat2**: board, battery and display under and in front of the plate | [cad/flat2](cad/flat2) |
 | Board | **C**: ESP32-C3, charger with power path, fuel gauge, HX711 | [pcb](pcb/README.md) |
-| Firmware | latest release | [firmware](firmware/README.md) |
+| Firmware | latest release, with the [web flasher](https://drlocke.github.io/grind-zero/) | [firmware](firmware/README.md) |
 
 ## Status
 
@@ -43,7 +65,8 @@ The older ones are kept for reference; [docs/VERSIONS.md](docs/VERSIONS.md) show
 | Flat version 2, board C | built and tested |
 | GaggiMate | tested with the real machine (firmware 1.0.0) |
 | Gaggiuino | tested on a PC with Gaggiuino's original scale driver; not yet with a real machine |
-| Firmware 1.2.0 | tested on a PC (simulated scale, original drivers of both machines); **not yet run on a real scale** |
+| Firmware 1.2 | tested on a PC (simulated scale, original drivers of both machines); **not yet run on a real scale** |
+| Web flasher | page and firmware files checked; **not yet tried with a real board** |
 
 ## Repository
 
