@@ -259,6 +259,11 @@ module inlay(o = 0) slab(ZT - inl_d, ZT + o) face2d();
 module bezel() difference() { slab(ZT - bz, ZT) bz2d(bz_fit);
     slab(ZT - 5, ZT) win2d(0.2);  hull() { slab(ZT - 0.8, ZT - 0.79) win2d(0.2); slab(ZT, ZT + 0.01) win2d(1.0); }      // 45 deg bevel
     inlay(1); }
+// the same bezel printed together with the shell (multi-colour print): it fills the recess exactly, 1.2 thick, no tape. The window
+// is flush with the one in the lip and opens in one 45 deg bevel. Shell, bezel_mc and inlay stay three bodies: one colour each
+module bezel_mc() difference() { slab(zf, ZT) bz2d();
+    slab(zf - 1, ZT) win2d(0);  hull() { slab(ZT - 1.0, ZT - 0.99) win2d(0); slab(ZT, ZT + 0.01) win2d(1.0); }
+    inlay(1); }
 
 // ---------------------------------------------------------------------
 // dummies
@@ -312,6 +317,7 @@ else if (part == "usb_view") { K(cB) bottom(); K("#c0392b") cradle(); K("#1f6f3a
 else if (part == "usb_view0") { K(cB) bottom(); K("#c0392b") cradle(); }
 else if (part == "printing") { translate([0, 0, ZT]) rotate([180, 0, 0]) K(cI) shell(); translate([120, 0, zb1]) rotate([180, 0, 0]) K(cB) bottom(); translate([0, -120, 0]) { translate([-20, 0, -lid_z[0]]) K("#7a5cc4") lid(); translate([40, 0, 0]) rotate([0, -90, 0]) translate([xo - w_s + shs[2] + 0.08, -lev[0], -lev[1]]) K("#ff7a1a") shutter(); } }
 else if (part == "bezel") bezel();
+else if (part == "bezel_mc") bezel_mc();
 else if (part == "inlay") inlay();
 else if (part == "d_board") { d_board(); d_ant(); d_j4(); }
 else if (part == "d_batt") d_batt();
