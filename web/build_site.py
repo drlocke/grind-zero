@@ -10,8 +10,10 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 ap = argparse.ArgumentParser()
 ap.add_argument("out"); ap.add_argument("--repo"); ap.add_argument("--local")
 a = ap.parse_args()
-for f in ("index.html", "style.css", "app.js", "favicon.svg", "scale.png"):
-    os.makedirs(a.out, exist_ok=True); shutil.copy(os.path.join(HERE, f), a.out)
+os.makedirs(a.out, exist_ok=True)
+for f in ("index.html", "style.css", "app.js", "show.js", "favicon.svg"): shutil.copy(os.path.join(HERE, f), a.out)
+shutil.copytree(os.path.join(HERE, "media"), os.path.join(a.out, "media"), dirs_exist_ok=True)
+shutil.copytree(os.path.join(HERE, "..", "docs", "img", "models"), os.path.join(a.out, "models"), dirs_exist_ok=True)
 
 def gh(*args): return subprocess.run(["gh", "api", *args], check=True, capture_output=True).stdout
 

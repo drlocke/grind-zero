@@ -3,33 +3,51 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Grind Zero – flash the firmware</title>
-<meta name="description" content="Install the firmware of the Grind Zero espresso scale from the browser.">
+<title>Grind Zero – espresso scale and web flasher</title>
+<meta name="description" content="A flat espresso scale you build yourself. See how it works and install its firmware from the browser.">
+<meta property="og:title" content="Grind Zero – a flat espresso scale you build yourself">
+<meta property="og:image" content="https://drlocke.github.io/grind-zero/media/film.webp">
+<meta name="theme-color" content="#f8f7f5">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="style.css">
 <script type="module" src="vendor/esp-web-tools/install-button.js"></script>
 <script type="module" src="app.js"></script>
+<script type="module" src="show.js"></script>
 </head>
 <body>
 <header>
-  <a class="brand" href="https://github.com/drlocke/grind-zero"><img src="favicon.svg" alt="" width="36" height="36"> Grind Zero</a>
+  <a class="brand" href="#top"><svg class="bean" viewBox="0 0 13 16" width="26" height="32" shape-rendering="crispEdges" aria-hidden="true"><path d="M4 15h5v1h-5zM2 14h8v1h-8zM1 13h7v1h-7zM9 13h2v1h-2zM1 12h6v1h-6zM9 12h3v1h-3zM0 11h7v1h-7zM9 11h3v1h-3zM0 10h7v1h-7zM9 10h4v1h-4zM0 9h6v1h-6zM9 9h4v1h-4zM0 8h6v1h-6zM8 8h5v1h-5zM0 7h5v1h-5zM8 7h5v1h-5zM0 6h5v1h-5zM7 6h6v1h-6zM0 5h4v1h-4zM7 5h6v1h-6zM0 4h4v1h-4zM6 4h7v1h-7zM1 3h3v1h-3zM6 3h7v1h-7zM1 2h4v1h-4zM6 2h6v1h-6zM2 1h9v1h-9zM4 0h5v1h-5z"/></svg> Grind Zero</a>
   <nav>
-    <a href="https://github.com/drlocke/grind-zero/blob/main/docs/BUILD_GUIDE.md">Build guide</a>
-    <a href="https://github.com/drlocke/grind-zero/blob/main/docs/VERSIONS.md">Versions</a>
-    <a href="https://github.com/drlocke/grind-zero">Source</a>
+    <a href="#flash">Flash</a>
+    <a href="#display">Display</a>
+    <a href="#inside">Inside</a>
+    <a href="#models">Models</a>
+    <a href="https://github.com/drlocke/grind-zero">GitHub</a>
   </nav>
 </header>
 
-<main>
-  <section class="intro">
-    <div>
-      <h1>Flash your scale</h1>
-      <p>Plug the scale into this computer by USB-C, choose board and keys, and install. It takes about a minute.
-        Your calibration and settings stay.</p>
+<main id="top">
+  <section class="hero">
+    <div class="film">
+      <video id="film" src="media/film.mp4" poster="media/film.webp" width="1280" height="720" muted loop playsinline preload="metadata"
+        aria-label="Film without sound: the scale starts, comes apart into its layers, closes again and weighs a shot of 36 grams in 24 seconds."></video>
+      <button type="button" class="quiet" id="film-toggle">Play film</button>
     </div>
-    <img src="scale.png" alt="Grind Zero, the flat version: weighing plate with a display strip in front of it" width="1100" height="847">
+    <div class="wrap lead">
+      <h1>An espresso scale that fits under the portafilter</h1>
+      <div>
+        <p>16 mm high. It shows 0.01 g, starts the timer with the first drops and talks to GaggiMate and Gaggiuino.
+          You print the body, build it and flash it right here.</p>
+        <p class="actions"><a class="button" href="#flash">Flash the firmware</a> <a class="button line" href="https://github.com/drlocke/grind-zero/blob/main/docs/BUILD_GUIDE.md">Build guide</a></p>
+      </div>
+    </div>
   </section>
 
+  <section class="flash" id="flash">
+    <div class="wrap">
+      <h2>Flash your scale</h2>
+      <p class="sub">Plug it into this computer by USB-C, choose board and keys, and install. It takes about a minute. Your calibration and settings stay.</p>
+      <div class="cols">
   <form id="form" autocomplete="off">
     <fieldset>
       <legend>Board</legend>
@@ -73,8 +91,8 @@
     <p class="note" id="manual"></p>
   </form>
 
-  <section class="help">
-    <h2>What happens next</h2>
+        <div class="help">
+    <h3>What happens next</h3>
     <ol>
       <li>The browser lists the USB devices. Choose <b>USB JTAG/serial debug unit</b>.</li>
       <li>Choose <b>Install Grind Zero</b>. You are asked whether to erase the device:
@@ -82,22 +100,97 @@
       <li>When it is done, the scale starts by itself. New board? Calibrate it:
         hold both keys for 1.2 s and go to <b>CALIBRATE</b>.</li>
     </ol>
-
-    <h2>If the scale is not in the list</h2>
+          <details>
+            <summary>The scale is not in the list</summary>
     <ul>
       <li>Use a USB cable that carries data. Many charging cables do not.</li>
       <li>Wake the scale. Its USB port is gone while it sleeps.</li>
       <li>Close other programs that use the port, such as a serial monitor.</li>
       <li>SuperMini and XIAO: hold <b>BOOT</b>, tap <b>RESET</b>, let go of <b>BOOT</b>, then try again.</li>
     </ul>
+          </details>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="display dark" id="display">
+    <div class="wrap">
+      <h2>What the display shows</h2>
+      <p class="sub">Not a mock-up: these pictures were recorded from the real firmware, dot by dot. On the scale T goes on and the bean does the rest. Here too.</p>
+      <div class="strip">
+        <button type="button" class="key" id="key-t" aria-label="T: next scene"><svg viewBox="0 0 11 11" aria-hidden="true"><path fill-rule="evenodd" d="M5.59 11L5.86 10.99L5.95 10.98L6.22 10.95L6.31 10.94L6.57 10.89L6.66 10.87L6.92 10.81L7.01 10.79L7.27 10.71L7.35 10.68L7.6 10.58L7.69 10.54L7.93 10.43L8.01 10.39L8.25 10.26L8.33 10.22L8.56 10.07L8.63 10.02L8.85 9.86L8.92 9.81L9.13 9.64L9.19 9.57L9.39 9.39L9.45 9.32L9.64 9.13L9.69 9.06L9.86 8.85L9.92 8.78L10.07 8.56L10.12 8.48L10.26 8.25L10.31 8.17L10.43 7.93L10.47 7.85L10.58 7.6L10.61 7.52L10.71 7.27L10.73 7.18L10.81 6.92L10.83 6.84L10.89 6.57L10.91 6.48L10.95 6.22L10.96 6.13L10.99 5.86L10.99 5.77L11 5.5L11 5.41L10.99 5.14L10.98 5.05L10.95 4.78L10.94 4.69L10.89 4.43L10.87 4.34L10.81 4.08L10.79 3.99L10.71 3.73L10.68 3.65L10.58 3.4L10.54 3.31L10.43 3.07L10.39 2.99L10.26 2.75L10.22 2.67L10.07 2.44L10.02 2.37L9.86 2.15L9.81 2.08L9.64 1.87L9.57 1.81L9.39 1.61L9.32 1.55L9.13 1.36L9.06 1.31L8.85 1.14L8.78 1.08L8.56 0.93L8.48 0.88L8.25 0.74L8.17 0.69L7.93 0.57L7.85 0.53L7.6 0.42L7.52 0.39L7.27 0.29L7.18 0.27L6.92 0.19L6.84 0.17L6.57 0.11L6.48 0.09L6.22 0.05L6.13 0.04L5.86 0.01L5.77 0.01L5.5 0L5.41 0L5.14 0.01L5.05 0.02L4.78 0.05L4.69 0.06L4.43 0.11L4.34 0.13L4.08 0.19L3.99 0.21L3.73 0.29L3.65 0.32L3.4 0.42L3.31 0.46L3.07 0.57L2.99 0.61L2.75 0.74L2.67 0.78L2.44 0.93L2.37 0.98L2.15 1.14L2.08 1.19L1.87 1.36L1.81 1.43L1.61 1.61L1.55 1.68L1.36 1.87L1.31 1.94L1.14 2.15L1.08 2.22L0.93 2.44L0.88 2.52L0.74 2.75L0.69 2.83L0.57 3.07L0.53 3.15L0.42 3.4L0.39 3.48L0.29 3.73L0.27 3.82L0.19 4.08L0.17 4.16L0.11 4.43L0.09 4.52L0.05 4.78L0.04 4.87L0.01 5.14L0.01 5.23L0 5.5L0 5.59L0.01 5.86L0.02 5.95L0.05 6.22L0.06 6.31L0.11 6.57L0.13 6.66L0.19 6.92L0.21 7.01L0.29 7.27L0.32 7.35L0.42 7.6L0.46 7.69L0.57 7.93L0.61 8.01L0.74 8.25L0.78 8.33L0.93 8.56L0.98 8.63L1.14 8.85L1.19 8.92L1.36 9.13L1.43 9.19L1.61 9.39L1.68 9.45L1.87 9.64L1.94 9.69L2.15 9.86L2.22 9.92L2.44 10.07L2.52 10.12L2.75 10.26L2.83 10.31L3.07 10.43L3.15 10.47L3.4 10.58L3.48 10.61L3.73 10.71L3.82 10.73L4.08 10.81L4.16 10.83L4.43 10.89L4.52 10.91L4.78 10.95L4.87 10.96L5.14 10.99L5.23 10.99L5.5 11zM5.27 10.09L5.2 10.09L4.97 10.07L4.9 10.06L4.68 10.02L4.6 10.01L4.38 9.96L4.31 9.94L4.09 9.88L4.02 9.86L3.81 9.78L3.74 9.75L3.53 9.66L3.47 9.63L3.27 9.52L3.2 9.48L3.01 9.36L2.94 9.32L2.76 9.19L2.7 9.15L2.53 9.01L2.47 8.96L2.3 8.8L2.25 8.75L2.09 8.59L2.04 8.53L1.9 8.36L1.85 8.3L1.72 8.12L1.68 8.06L1.56 7.86L1.52 7.8L1.41 7.6L1.37 7.53L1.28 7.33L1.25 7.26L1.17 7.05L1.14 6.98L1.08 6.76L1.06 6.69L1.01 6.47L0.99 6.4L0.95 6.17L0.94 6.1L0.92 5.88L0.91 5.8L0.9 5.58L0.9 5.5L0.91 5.27L0.91 5.2L0.93 4.97L0.94 4.9L0.98 4.68L0.99 4.6L1.04 4.38L1.06 4.31L1.12 4.09L1.14 4.02L1.22 3.81L1.25 3.74L1.34 3.53L1.37 3.47L1.48 3.27L1.52 3.2L1.64 3.01L1.68 2.94L1.81 2.76L1.85 2.7L1.99 2.53L2.04 2.47L2.2 2.3L2.25 2.25L2.41 2.09L2.47 2.04L2.64 1.9L2.7 1.85L2.88 1.72L2.94 1.68L3.14 1.56L3.2 1.52L3.4 1.41L3.47 1.37L3.67 1.28L3.74 1.25L3.95 1.17L4.02 1.14L4.24 1.08L4.31 1.06L4.53 1.01L4.6 0.99L4.83 0.95L4.9 0.94L5.12 0.92L5.2 0.91L5.42 0.9L5.5 0.9L5.73 0.91L5.8 0.91L6.03 0.93L6.1 0.94L6.32 0.98L6.4 0.99L6.62 1.04L6.69 1.06L6.91 1.12L6.98 1.14L7.19 1.22L7.26 1.25L7.47 1.34L7.53 1.37L7.73 1.48L7.8 1.52L7.99 1.64L8.06 1.68L8.24 1.81L8.3 1.85L8.47 1.99L8.53 2.04L8.7 2.2L8.75 2.25L8.91 2.41L8.96 2.47L9.1 2.64L9.15 2.7L9.28 2.88L9.32 2.94L9.44 3.14L9.48 3.2L9.59 3.4L9.63 3.47L9.72 3.67L9.75 3.74L9.83 3.95L9.86 4.02L9.92 4.24L9.94 4.31L9.99 4.53L10.01 4.6L10.05 4.83L10.06 4.9L10.08 5.12L10.09 5.2L10.1 5.42L10.1 5.5L10.09 5.73L10.09 5.8L10.07 6.03L10.06 6.1L10.02 6.32L10.01 6.4L9.96 6.62L9.94 6.69L9.88 6.91L9.86 6.98L9.78 7.19L9.75 7.26L9.66 7.47L9.63 7.53L9.52 7.73L9.48 7.8L9.36 7.99L9.32 8.06L9.19 8.24L9.15 8.3L9.01 8.47L8.96 8.53L8.8 8.7L8.75 8.75L8.59 8.91L8.53 8.96L8.36 9.1L8.3 9.15L8.12 9.28L8.06 9.32L7.86 9.44L7.8 9.48L7.6 9.59L7.53 9.63L7.33 9.72L7.26 9.75L7.05 9.83L6.98 9.86L6.76 9.92L6.69 9.94L6.47 9.99L6.4 10.01L6.17 10.05L6.1 10.06L5.88 10.08L5.8 10.09L5.58 10.1L5.5 10.1zM5.99 7.28L5.99 4.08L6.5 4.08L8.05 4.08L8.05 3.83L8.05 3.1L6.77 3.1L2.95 3.1L2.95 3.34L2.95 4.08L3.47 4.08L5.01 4.08L5.01 5.14L5.01 8.35L5.26 8.35L5.99 8.35z"/></svg></button>
+        <div class="glass"><canvas id="screen" width="768" height="192" role="img" aria-label="Display of the scale"></canvas></div>
+        <svg class="lettering" viewBox="0 0 14.45 9.25" aria-hidden="true"><path fill-rule="evenodd" d="M2.45 3.64L2.45 1.8L2.14 1.8L1.2 1.8L1.2 1.96L1.2 2.45L1.35 2.45L1.8 2.45L1.8 2.74L1.8 3.6L1.51 3.6L0.65 3.6L0.65 2.86L0.65 0.65L1.1 0.65L2.45 0.65L2.45 0.49L2.45 0L1.99 0L0.6 0L0.6 0.15L0.6 0.6L0.45 0.6L0 0.6L0 1.36L0 3.65L0.15 3.65L0.6 3.65L0.6 3.8L0.6 4.25L1.06 4.25L2.45 4.25zM3.65 3.8L3.65 2.45L3.79 2.45L4.2 2.45L4.2 2.6L4.2 3.05L4.35 3.05L4.8 3.05L4.8 3.35L4.8 4.25L4.96 4.25L5.45 4.25L5.45 3.94L5.45 3L5.3 3L4.85 3L4.85 2.71L4.85 1.85L5 1.85L5.45 1.85L5.45 1.54L5.45 0.6L5.3 0.6L4.85 0.6L4.85 0.45L4.85 0L4.39 0L3 0L3 1.06L3 4.25L3.16 4.25L3.65 4.25zM7.85 4.09L7.85 3.6L7.7 3.6L7.25 3.6L7.25 2.86L7.25 0.65L7.4 0.65L7.85 0.65L7.85 0.49L7.85 0L7.39 0L6 0L6 0.16L6 0.65L6.15 0.65L6.6 0.65L6.6 1.39L6.6 3.6L6.45 3.6L6 3.6L6 3.76L6 4.25L6.46 4.25L7.85 4.25zM9.05 3.5L9.05 1.25L9.19 1.25L9.6 1.25L9.6 1.55L9.6 2.45L9.75 2.45L10.2 2.45L10.2 2.6L10.2 3.05L10.35 3.05L10.8 3.05L10.8 3.35L10.8 4.25L10.96 4.25L11.45 4.25L11.45 3.19L11.45 0L11.29 0L10.8 0L10.8 0.6L10.8 2.4L10.66 2.4L10.25 2.4L10.25 2.1L10.25 1.2L10.1 1.2L9.65 1.2L9.65 1.05L9.65 0.6L9.5 0.6L9.05 0.6L9.05 0.45L9.05 0L8.89 0L8.4 0L8.4 1.06L8.4 4.25L8.56 4.25L9.05 4.25zM13.85 4.1L13.85 3.65L14 3.65L14.45 3.65L14.45 2.89L14.45 0.6L14.3 0.6L13.85 0.6L13.85 0.45L13.85 0L13.39 0L12 0L12 1.06L12 4.25L12.46 4.25L13.85 4.25zM3.65 0.94L3.65 0.65L4.51 0.65L4.8 0.65L4.8 1.51L4.8 1.8L3.94 1.8L3.65 1.8zM12.65 1.39L12.65 0.65L13.51 0.65L13.8 0.65L13.8 2.86L13.8 3.6L12.94 3.6L12.65 3.6zM3.95 9.09L3.95 8.6L3.5 8.6L2.15 8.6L2.15 8.31L2.15 7.45L2.3 7.45L2.75 7.45L2.75 7.3L2.75 6.85L2.9 6.85L3.35 6.85L3.35 6.7L3.35 6.25L3.5 6.25L3.95 6.25L3.95 5.94L3.95 5L3.34 5L1.5 5L1.5 5.16L1.5 5.65L1.95 5.65L3.3 5.65L3.3 5.79L3.3 6.2L3.15 6.2L2.7 6.2L2.7 6.35L2.7 6.8L2.55 6.8L2.1 6.8L2.1 6.95L2.1 7.4L1.95 7.4L1.5 7.4L1.5 7.86L1.5 9.25L2.11 9.25L3.95 9.25zM6.95 9.09L6.95 8.6L6.5 8.6L5.15 8.6L5.15 8.31L5.15 7.45L5.45 7.45L6.35 7.45L6.35 7.29L6.35 6.8L6.05 6.8L5.15 6.8L5.15 6.51L5.15 5.65L5.6 5.65L6.95 5.65L6.95 5.49L6.95 5L6.34 5L4.5 5L4.5 6.06L4.5 9.25L5.11 9.25L6.95 9.25zM8.15 8.8L8.15 7.45L8.29 7.45L8.7 7.45L8.7 7.6L8.7 8.05L8.85 8.05L9.3 8.05L9.3 8.35L9.3 9.25L9.46 9.25L9.95 9.25L9.95 8.94L9.95 8L9.8 8L9.35 8L9.35 7.71L9.35 6.85L9.5 6.85L9.95 6.85L9.95 6.54L9.95 5.6L9.8 5.6L9.35 5.6L9.35 5.45L9.35 5L8.89 5L7.5 5L7.5 6.06L7.5 9.25L7.66 9.25L8.15 9.25zM12.35 9.1L12.35 8.65L12.5 8.65L12.95 8.65L12.95 7.89L12.95 5.6L12.8 5.6L12.35 5.6L12.35 5.45L12.35 5L12.04 5L11.1 5L11.1 5.15L11.1 5.6L10.95 5.6L10.5 5.6L10.5 6.36L10.5 8.65L10.65 8.65L11.1 8.65L11.1 8.8L11.1 9.25L11.41 9.25L12.35 9.25zM8.15 5.94L8.15 5.65L9.01 5.65L9.3 5.65L9.3 6.51L9.3 6.8L8.44 6.8L8.15 6.8zM11.15 5.94L11.15 5.65L12.01 5.65L12.3 5.65L12.3 6.06L12.3 6.2L11.85 6.2L11.7 6.2L11.7 6.65L11.7 6.8L11.29 6.8L11.15 6.8zM11.15 7.74L11.15 7.45L11.6 7.45L11.75 7.45L11.75 7L11.75 6.85L12.16 6.85L12.3 6.85L12.3 8.16L12.3 8.6L11.44 8.6L11.15 8.6z"/></svg>
+        <button type="button" class="key" id="key-bean" aria-label="Bean: pause or play"><svg viewBox="0 0 10.6 10.6" aria-hidden="true"><path fill-rule="evenodd" d="M6.97 10.44L6.97 9.94L7.13 9.94L7.63 9.94L7.63 9.78L7.63 9.28L7.79 9.28L8.29 9.28L8.29 9.12L8.29 8.62L8.46 8.62L8.96 8.62L8.96 8.29L8.96 7.3L9.11 7.3L9.61 7.3L9.61 5.97L9.61 1.98L9.45 1.98L8.96 1.98L8.96 1.81L8.96 1.32L8.79 1.32L8.29 1.32L8.29 1.16L8.29 0.66L7.96 0.66L6.97 0.66L6.97 0.49L6.97 0L6.13 0L3.62 0L3.62 0.17L3.62 0.66L3.29 0.66L2.3 0.66L2.3 0.83L2.3 1.32L2.14 1.32L1.64 1.32L1.64 1.65L1.64 2.64L1.49 2.64L0.99 2.64L0.99 3.97L0.99 7.96L1.16 7.96L1.64 7.96L1.64 8.29L1.64 9.28L1.81 9.28L2.3 9.28L2.3 9.45L2.3 9.94L2.63 9.94L3.62 9.94L3.62 10.11L3.62 10.6L4.46 10.6L6.97 10.6zM6.31 8.75L6.31 8.58L5.81 8.58L5.66 8.58L5.66 7.1L5.66 6.6L5.16 6.6L5 6.6L5 5.61L5 5.28L4.5 5.28L4.34 5.28L4.34 4.29L4.34 3.96L3.84 3.96L3.68 3.96L3.68 2.51L3.68 2.02L4.17 2.02L4.34 2.02L4.34 1.53L4.34 1.36L4.79 1.36L4.95 1.36L4.95 2.85L4.95 3.34L5.45 3.34L5.61 3.34L5.61 4.33L5.61 4.66L6.11 4.66L6.27 4.66L6.27 5.65L6.27 5.98L6.77 5.98L6.93 5.98L6.93 8.43L6.93 9.24L6.46 9.24L6.31 9.24z"/></svg></button>
+        <div class="flow" aria-hidden="true"><i id="flow"></i></div>
+      </div>
+      <div class="scenes" id="scenes"></div>
+      <p class="caption" id="scene-text" aria-live="polite"></p>
+    </div>
+  </section>
+
+  <section class="inside" id="inside">
+    <div class="stick">
+      <div class="wrap pair">
+        <div class="stage" id="stage">
+          <img data-up="0" data-n="bottom" src="media/layer_bottom.webp" alt="" width="1200" height="900" loading="lazy">
+          <img data-up="30" data-n="inside" src="media/layer_inside.webp" alt="" width="1200" height="900" loading="lazy">
+          <img data-up="62" data-n="body" src="media/layer_body.webp" alt="" width="1200" height="900" loading="lazy">
+          <img data-up="84" data-n="bezel" src="media/layer_bezel.webp" alt="" width="1200" height="900" loading="lazy">
+          <img data-up="106" data-n="plate" src="media/layer_plate.webp" alt="The scale, taken apart into its layers" width="1200" height="900" loading="lazy">
+        </div>
+        <div>
+          <h2>Five layers, 16 mm</h2>
+          <ul class="layers" id="layers">
+            <li data-n="plate"><b>Weighing plate</b> 1.7 mm aluminium. Plate and load cell come from a cheap pocket scale</li>
+            <li data-n="bezel"><b>Bezel</b> The strip with T, lettering and bean. Glued in, or printed in place on a multicolour printer</li>
+            <li data-n="body"><b>Body</b> PLA with a PETG block under the load cell. The display sits in a tray inside</li>
+            <li data-n="inside"><b>Board C, load cell, battery</b> ESP32-C3, charger, fuel gauge and converter on one small board, 803040 cell beside it</li>
+            <li data-n="bottom"><b>Bottom plate</b> Sixteen countersunk screws, ten feet</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="colours" id="colours">
+    <div class="wrap pair">
+      <div class="shots" id="shots"><img src="media/scheme_copper.webp" alt="Scale in the colours black and copper" width="1200" height="930" loading="lazy"></div>
+      <div>
+        <h2>Pick your colours</h2>
+        <p>Body, bezel and lettering are separate parts of the print file. Give each the filament you like.</p>
+        <div class="swatches" id="swatches" role="radiogroup" aria-label="Colour scheme"></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="models dark" id="models">
+    <div class="wrap">
+      <h2>Models and variants</h2>
+      <p class="sub">Build the current one, flat2. The rest is there to try, to protect it, or to look at. <a href="https://github.com/drlocke/grind-zero/blob/main/docs/MODELS.md">Everything with pictures and files</a></p>
+      <div class="cards">
+        <a class="card big" href="https://github.com/drlocke/grind-zero/blob/main/docs/MODELS.md#two-ways-to-get-the-bezel"><img src="models/flat2_bezel_multicolor.webp" alt="" loading="lazy" width="1200" height="860"><b>Bezel printed in</b><span>For printers that change colours by themselves. One part less to glue. New, not printed yet</span></a>
+        <a class="card big" href="https://github.com/drlocke/grind-zero/blob/main/docs/MODELS.md#two-ways-to-get-the-bezel"><img src="models/flat2_bezel_separate.webp" alt="" loading="lazy" width="1200" height="860"><b>Separate bezel</b><span>For every printer. This is the version that is built and tested</span></a>
+        <a class="card" href="https://github.com/drlocke/grind-zero/blob/main/docs/MODELS.md#test-piece"><img src="models/flat2_test.webp" alt="" loading="lazy" width="1200" height="860"><b>Test piece</b><span>42 minutes to see whether your parts fit</span></a>
+        <a class="card" href="https://github.com/drlocke/grind-zero/blob/main/docs/MODELS.md#sleeve"><img src="models/flat2_sleeve.webp" alt="" loading="lazy" width="1200" height="860"><b>Sleeve</b><span>Protects the load cell in the drawer</span></a>
+        <a class="card" href="https://github.com/drlocke/grind-zero/blob/main/docs/MODELS.md#tpu-parts"><img src="models/flat2_tpu.webp" alt="" loading="lazy" width="1200" height="860"><b>TPU parts</b><span>USB-C stopper and switch slider, three sizes each</span></a>
+        <a class="card" href="https://github.com/drlocke/grind-zero/blob/main/docs/MODELS.md#flat1-first-flat-design"><img src="models/flat1_angled.webp" alt="" loading="lazy" width="1200" height="860"><b>flat1</b><span>The first flat design, also with a tilted display. Replaced</span></a>
+        <a class="card" href="https://github.com/drlocke/grind-zero/blob/main/docs/MODELS.md#pod-v23-to-v27"><img src="models/pod_v27.webp" alt="" loading="lazy" width="1200" height="860"><b>Pod, v23 to v27</b><span>Electronics beside the plate. The older line</span></a>
+        <a class="card" href="https://github.com/drlocke/grind-zero/blob/main/docs/MODELS.md#boards"><img src="models/board_c.webp" alt="" loading="lazy" width="1000" height="717"><b>Board C</b><span>The board of the current scale, with A and B for comparison</span></a>
+      </div>
+    </div>
   </section>
 </main>
 
-<footer>
-  <p>Based on <a href="https://github.com/031devstudios/weighmybru2">WeighMyBru²</a> by 031devstudios. Licensed under
-    <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/">CC BY-NC-SA 4.0</a>, not for commercial use.
-    Installer: <a href="https://github.com/esphome/esp-web-tools">ESP Web Tools</a>. This page sets no cookies and collects nothing.</p>
-  <p>by DrLocke</p>
+<footer class="dark">
+  <div class="wrap">
+    <p>Based on <a href="https://github.com/031devstudios/weighmybru2">WeighMyBru²</a> by 031devstudios. Licensed under
+      <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/">CC BY-NC-SA 4.0</a>, not for commercial use.
+      Installer: <a href="https://github.com/esphome/esp-web-tools">ESP Web Tools</a>. This page sets no cookies and collects nothing.
+      Film and pictures are computed from the CAD files, not photographs.</p>
+    <p>by DrLocke</p>
+  </div>
 </footer>
 </body>
 </html>
