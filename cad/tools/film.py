@@ -116,6 +116,12 @@ def picture(i, t):
     im.convert("RGB").save(f"{W}/film/{i:04}.png", compress_level=1); os.remove(f"{W}/film/f{i:04}.txt"); os.remove(f)
     return i
 
+def preview(src, out, width=800, fps=12):
+    """Animated picture for the README. Every picture is stored whole (kmax=1): stored as changes only, WebP leaves blocks of older pictures behind."""
+    n = round(END*fps); size = (width, round(width*SIZE[1]/SIZE[0])); load = lambda k: Image.open(f"{src}/{round(k*FPS/fps):04}.png").convert("RGB").resize(size, Image.LANCZOS)
+    with ThreadPoolExecutor(6) as ex: im = list(ex.map(load, range(n)))
+    im[0].save(out, save_all=True, append_images=im[1:], duration=[round((k + 1)*1000/fps) - round(k*1000/fps) for k in range(n)], loop=0, quality=80, method=4, kmin=0, kmax=1, minimize_size=False, allow_mixed=False)
+
 if __name__ == "__main__":
     os.makedirs(W + "/film", exist_ok=True); build(); split_lever()
     for n in ("shell", "bottom", "d_feet", "bezel_mc", "inlay", "d_plate", "d_oled", "d_batt", "d_cell"): part(FLAT2, n)
@@ -130,5 +136,5 @@ if __name__ == "__main__":
     subprocess.run(ff + src + ["-vf", "scale=out_color_matrix=bt709:out_range=tv,format=yuv420p", "-colorspace", "bt709", "-color_primaries", "bt709", "-color_trc", "iec61966-2-1",   # colours as in the page
                     "-c:v", "libx264", "-preset", "veryslow", "-crf", "21", "-movflags", "+faststart", "-map_metadata", "-1", out + ".mp4"], check=True)
     Image.open(f"{W}/film/{round(5.4*FPS):04}.png").save(out + ".webp", quality=88, method=6)
-    subprocess.run(ff + src + ["-vf", "fps=12,scale=640:-1:flags=lanczos", "-c:v", "libwebp_anim", "-quality", "62", "-compression_level", "6", "-loop", "0", ROOT + "/docs/img/film.webp"], check=True)
+    preview(f"{W}/film", ROOT + "/docs/img/film.webp")
     for f in (out + ".mp4", out + ".webp", ROOT + "/docs/img/film.webp"): print("\n" + os.path.relpath(f, ROOT), os.path.getsize(f)//1024, "kB", end="")
