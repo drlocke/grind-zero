@@ -1,5 +1,9 @@
 # flat2: the current enclosure
 
+![flat2](../../docs/img/title.webp)
+
+All variants with pictures: [docs/MODELS.md](../../docs/MODELS.md).
+
 ![Overview](img/flat2_overview.png)
 
 **The current version: built and tested.** It replaces [flat1](../flat1/README.md). How to build the whole scale: [build guide](../../docs/BUILD_GUIDE.md).
@@ -41,6 +45,8 @@ Everything for one complete scale, in this order (single parts as STL in `print/
 | `flat2_test.3mf` | Test piece: front left corner (display tray, USB-C hole, switch, two of the three board screws) | PLA + PETG | 42 min, 19 g |
 | `flat2_tpu_set.3mf` | USB-C stopper and switch slider, three sizes each | TPU | 9 min, 1 g |
 | `flat2_full.3mf` | The scale: shell with supports, bottom plate, bezel, small parts | PLA + PETG | 2 h 10 min, 75 g |
+| `flat2_full_multicolor.3mf` | **Instead of `flat2_full`:** the same scale with the bezel printed into the shell. Not printed yet | PLA in up to three colours + PETG | 2 h 06 min, 73 g |
+| `flat2_test_multicolor.3mf` | Test piece for it. Not printed yet | same | 41 min, 19 g |
 | `flat2_sleeve_fit_test.3mf` | Mouth of the sleeve, for fit and catch | PETG | 1 h 10 min, 37 g |
 | `flat2_sleeve.3mf` | Protective sleeve | PETG | 3 h 10 min, 110 g |
 
@@ -50,8 +56,23 @@ Everything for one complete scale, in this order (single parts as STL in `print/
 - The shell stands on its top face. PLA does not stick to the PETG interface, so small PLA anchors (11, test piece 3) hold the edge
   of the roof down. Snap them off; the marks are hidden under the weighing plate.
 - The top edge of the USB-C hole prints as a 9 mm bridge (1.4 mm deep). Clean it with a knife if it sags.
-- The estimates come from Bambu Studio with the X2D profile (0.20 mm Standard); all files slice without a warning. The scale, the test
-  piece and the TPU set were sliced as PLA only: the changes to PETG and to the bezel colours come on top, and TPU prints slower.
+- The estimates come from Bambu Studio with the X2D profile (0.20 mm Standard); all files slice without a warning. The scales, the test
+  pieces and the TPU set were sliced as PLA only: the changes to PETG and to the bezel colours come on top, and TPU prints slower.
+
+### Bezel printed in (multicolour)
+
+![Bezel in the body](../../docs/img/models/flat2_bezel_multicolor.webp)
+
+For printers that change the filament by themselves. `bezel` and `bezel_inlay` are parts of the object `shell`, so each can have its own colour, and the
+gluing in step 16 of the assembly guide falls away.
+
+- The bezel fills its recess completely (`part = "bezel_mc"`: 1.2 mm instead of 1.0 mm plus tape, no gap). The three bodies touch without overlapping
+  and join to one; no layer has a spot below 0.42 mm.
+- Colours change only in the first six layers (1.2 mm), the lettering in the first two (0.4 mm).
+- The strip now stands on the bed: 1522 instead of 242 mm² of the shell, and no supports in the recess.
+- The window has the same opening as with the separate bezel and runs into the display window without a step.
+- Plastic over the touch keys: 1.8 mm solid (before: 0.6 mm, tape, 1.0 mm bezel). Try both keys on the bench before closing the scale.
+- The bezel cannot be exchanged later. If you want to change its colour some day, print it separately.
 
 ## TPU parts
 

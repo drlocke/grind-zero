@@ -1,6 +1,6 @@
 # Pod enclosures, v23 to v27
 
-![v27](../../docs/img/version_pod_v27.png)
+![v27](../../docs/img/version_pod_v27.webp)
 
 The older line: a housing for the electronics at the right of the weighing plate, 147.8 × 101.0 mm. **For a new scale use [flat2](../flat2/README.md)**;
 it is smaller, and it is the version that is built and tested. Print files: [release "Older enclosures"](https://github.com/drlocke/grind-zero/releases/tag/enclosures-pod).

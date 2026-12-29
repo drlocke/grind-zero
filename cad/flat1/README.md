@@ -1,6 +1,6 @@
 # flat1: first flat design
 
-![flat1](../../docs/img/version_flat1.png)
+![flat1](../../docs/img/version_flat1.webp)
 
 **Replaced by [flat2](../flat2/README.md). Kept for reference.** The first try to put board C and the cell under the weighing plate, with the display in a
 strip in front of it: 100.9 × 119.8 × 15.9 mm, 19 % less area than the pod version v27.

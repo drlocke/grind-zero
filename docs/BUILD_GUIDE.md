@@ -35,6 +35,8 @@ Files in [`cad/flat2/print`](../cad/flat2/print), in this order. Details and sli
 
 1. `flat2_test.3mf` – the front left corner. Check here that display, USB-C socket and switch fit your parts.
 2. `flat2_full.3mf` – the whole scale. PLA, with PETG for the block under the load cell and for the interface of the supports.
+   **Printer with automatic filament change?** `flat2_full_multicolor.3mf` has the bezel printed into the body, in its own colour: nothing to glue
+   in step 16. Checked in software, not printed yet; try `flat2_test_multicolor.3mf` first. [Both variants in pictures](MODELS.md#two-ways-to-get-the-bezel).
 3. `flat2_tpu_set.3mf` – USB-C stopper and switch slider in three sizes.
 4. `flat2_sleeve_fit_test.3mf`, then `flat2_sleeve.3mf` – protective sleeve, optional.
 
@@ -85,6 +87,7 @@ Follow the [assembly guide](../cad/flat2/ASSEMBLY_GUIDE.pdf). The steps that go 
 - **Step 6:** push cards (1.9 mm) under the weighing plate *before* you turn the scale over. Otherwise you press on the 500 g load cell and can damage it.
 - **Step 8:** lower the board 6 mm beside its place, then slide it to the wall. Use no force.
 - **Step 14:** the two front corners get the short M2 × 4 screws. A 6 mm screw cracks the post.
+- **Step 16:** with the multicolour print the bezel is already in place. Only clean the glass and pull out the cards.
 
 ## 6. Calibrate
 

@@ -3,11 +3,13 @@
 **Short answer: build the flat version 2 (`flat2`) with board C and the latest firmware.** This combination is the newest and
 the one that is built and tested. Everything else on this page is history, kept for reference and for ideas.
 
+Every model and variant with its own picture: [MODELS.md](MODELS.md).
+
 ## Enclosures
 
 | | **flat2 (current)** | flat1 | pod v24–v27 | pod v23 |
 |---|---|---|---|---|
-| Picture (same scale) | ![](img/version_flat2.png) | ![](img/version_flat1.png) | ![](img/version_pod_v27.png) | ![](img/version_pod_v23.png) |
+| Picture (same scale) | ![flat2](img/version_flat2.webp) | ![flat1](img/version_flat1.webp) | ![pod v27](img/version_pod_v27.webp) | ![pod v23](img/version_pod_v23.webp) |
 | Idea | Everything under the plate, display strip in front of it | First flat design | Electronics in a housing ("pod") at the right of the plate | Same, first complete design |
 | Size (W × D × H with feet) | 100.9 × 119.9 × 16.2 mm | 100.9 × 119.8 × 15.9 mm | 147.8 × 101.0 × 16 mm | 147.8 × 101.0 × about 16 mm |
 | Board | C | C | C | ESP32-S3 SuperMini and modules, wired by hand |
@@ -17,6 +19,7 @@ the one that is built and tested. Everything else on this page is history, kept 
 | Touch keys | T (left), POWER under the bean (right) | same | On the pod | On the pod |
 | USB-C, switch | Left | Right | Right | Right, switch below |
 | Material | PLA, small PETG block and interfaces | same | v23–v26 PETG, v27 PLA with PETG block | PETG |
+| Variants | [Bezel separate or printed in](MODELS.md#two-ways-to-get-the-bezel) | Flat or tilted display strip | Battery option A or B from v25 | – |
 | Accessories | Sleeve, USB-C stopper, switch slider | Sleeve, port covers | USB-C cover, switch cap | USB-C cover |
 | Print files | [cad/flat2/print](../cad/flat2/print) | [cad/flat1/print](../cad/flat1/print) | [Release "Older enclosures"](https://github.com/drlocke/grind-zero/releases/tag/enclosures-pod) | same release |
 | Status | **Built and tested** | Replaced by flat2 | Checked in software only | Replaced |
