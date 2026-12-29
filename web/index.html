@@ -24,7 +24,7 @@
   <section class="intro">
     <div>
       <h1>Flash your scale</h1>
-      <p>Plug the scale into this computer by USB-C, choose the board and install. It takes about a minute.
+      <p>Plug the scale into this computer by USB-C, choose board and keys, and install. It takes about a minute.
         Your calibration and settings stay.</p>
     </div>
     <img src="scale.png" alt="Grind Zero, the flat version: weighing plate with a display strip in front of it" width="1100" height="847">
@@ -42,6 +42,18 @@
           <span><b>XIAO ESP32S3</b><small>8 MB, same pins as the SuperMini</small></span></label>
       </div>
       <p class="note warn" id="board-note" hidden></p>
+    </fieldset>
+
+    <fieldset class="field">
+      <legend>Touch keys</legend>
+      <div class="boards two">
+        <label><input type="radio" name="keys" value="" checked>
+          <span><b>Standard</b><small id="keys-guide"></small></span></label>
+        <label><input type="radio" name="keys" value="_swapped">
+          <span><b>Swapped</b><small id="keys-swapped"></small></span></label>
+      </div>
+      <p class="note">Not sure? Install <b>Standard</b> and tap <b>T</b>. If the timer starts instead of the tare, install again with
+        <b>Swapped</b>. Make the same choice at every update.</p>
     </fieldset>
 
     <div class="field">

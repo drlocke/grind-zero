@@ -4,6 +4,7 @@
 
 - `build.sh` fetches [ESP Web Tools](https://github.com/esphome/esp-web-tools) (pinned version) and runs `build_site.py`, which copies the
   firmware packages of all releases `v*` into the site and writes `versions.json` and one manifest per version and board.
+- *Touch keys* chooses between the packages `<board>` and `<board>_swapped`. Versions before 1.2.1 have no swapped packages.
 - The page preselects the newest finished release. While there are only pre-releases, it takes the newest of them.
 - The four parts are flashed separately, so the calibration (at 0x9000) stays unless the user ticks *Erase device*.
 

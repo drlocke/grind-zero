@@ -23,6 +23,7 @@ form { background: var(--card); border: 1px solid var(--line); border-radius: 14
 fieldset { border: 0; margin: 0; padding: 0; }
 legend, .field > label { font-weight: 650; margin-bottom: 8px; padding: 0; display: block; }
 .boards { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; }
+.boards.two { grid-template-columns: repeat(2, 1fr); }
 .boards label { position: relative; cursor: pointer; }
 .boards input { position: absolute; opacity: 0; }
 .boards span { display: block; height: 100%; padding: 12px 14px; border: 2px solid var(--line); border-radius: 10px; }
@@ -40,10 +41,11 @@ select { font: inherit; color: inherit; background: var(--bg); border: 2px solid
 button { font: inherit; font-weight: 700; color: var(--bezel-dark); background: var(--inlay); border: 0; border-radius: 10px; padding: 13px 22px; cursor: pointer; }
 button:hover { background: #fff; }
 button:disabled { opacity: 0.5; cursor: default; }
+code { font-size: 0.92em; overflow-wrap: anywhere; }
 li { margin: 6px 0; }
 footer { color: var(--muted); font-size: 0.9rem; padding: 28px 20px 40px; }
 footer a { color: inherit; }
 @media (max-width: 640px) {
-  .intro, .boards { grid-template-columns: 1fr; }
+  .intro, .boards, .boards.two { grid-template-columns: 1fr; }
   .intro img { max-width: 320px; margin: 0 auto; }
 }
