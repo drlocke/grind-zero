@@ -12,7 +12,7 @@ def shot(name, part, c, rot, h, size, extra=(), persp=False, src="flat2.scad"):
     for e in extra: a += ["-D", e]
     r = subprocess.run(a + [src], capture_output=True, text=True); assert r.returncode == 0, r.stderr
 X = lambda at: ['sec="x"', f"at={at}"]; Y = lambda at: ['sec="y"', f"at={at}"]; Z = lambda at: ['sec="z"', f"at={at}"]
-jobs = [("hero", "assembly", (0, 38, 4), (48, 0, -30), 168, (2400, 1500), (), True), ("top", "assembly", (0, 38, 5), (38, 0, -22), 150, (1500, 1300), (), True), ("under", "assembly", (0, 40, 5), (180, 0, 0), 128, (1300, 1500)),
+jobs = [("top", "assembly", (0, 38, 5), (38, 0, -22), 150, (1500, 1300), (), True), ("under", "assembly", (0, 40, 5), (180, 0, 0), 128, (1300, 1500)),
         ("inside", "open", (0, 40, 5), (180, 0, 0), 128, (1300, 1500)), ("left", "assembly", (-50, 6, 6), (78, 0, -62), 62, (1500, 900), (), True),
         ("face", "assembly", (0, -10.4, 14), (0, 0, 0), 24, (2000, 440)), ("face2", "assembly", (0, -10.4, 14), (0, 0, 0), 24, (2000, 440), ['layout="split"']),
         ("s_disp", "section", (0, -8.5, 6.6), (90, 0, 90), 19, (1500, 1140), X(-5)), ("s_disp2", "section", (3, -11, 7.4), (90, 0, 0), 18, (2100, 700), Y(-15.6)),
@@ -47,11 +47,6 @@ def mark(d, p, q, t, f=26, col=(200, 40, 30), anchor="lm"):   # p: point, q: tex
     d.line([p, q], fill=col, width=3); d.ellipse([p[0] - 6, p[1] - 6, p[0] + 6, p[1] + 6], fill=col)
     bb = d.multiline_textbbox(q, t, font=F(f, True), anchor=anchor); d.rectangle([bb[0] - 8, bb[1] - 6, bb[2] + 8, bb[3] + 6], fill=(255, 255, 255), outline=col, width=2)
     d.multiline_text(q, t, font=F(f, True), fill=(30, 30, 30), anchor=anchor)
-
-# 0 title picture
-h = im("hero"); bg = h.getpixel((2, 2)); from PIL import ImageChops
-b = ImageChops.difference(h, Image.new("RGB", h.size, bg)).getbbox(); m = 90
-h.crop((max(0, b[0] - m), max(0, b[1] - m), min(h.width, b[2] + m), min(h.height, b[3] + m))).save("img/flat2_title.png")
 
 # 1 overview
 s, d = sheet(2700, 2050, "GRIND ZERO flat2 - overview")
