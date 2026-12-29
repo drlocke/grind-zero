@@ -6,6 +6,9 @@ cd "$(dirname "$0")/.." || exit 1
 W=${1:-$(mktemp -d)}; mkdir -p "$W"
 CXX=${CXX:-c++}; SAN="-g -fsanitize=address,undefined -fno-sanitize-recover=undefined"
 
+# The Bluetooth objects of the stand-in stack live until the restart, as on the chip: no leak report at the end (only Linux has one).
+export ASAN_OPTIONS=detect_leaks=0
+
 simple() {  # name, extra sources and arguments of the program
     $CXX -std=c++17 -O2 -Iinclude "host/$1.cpp" $2 -o "$W/$1" && "$W/$1" ${3:-} > "$W/$1.log" 2>&1
 }
@@ -19,7 +22,7 @@ driver() {  # name, repository, version
 }
 simulation() {
     $CXX -std=c++20 -O1 -w $SAN -DARDUINO=1 -DGZ_BOARD_C=1 -Ihost/sim -Ihost/fake -Iinclude host/sim.cpp src/BleScale.cpp \
-        src/Buttons.cpp src/Ui.cpp src/WeightFilter.cpp -o "$W/sim" && "$W/sim" > "$W/sim_screens.txt" 2> "$W/sim.log"
+        src/Buttons.cpp src/Ui.cpp src/WeightFilter.cpp -o "$W/sim" && "$W/sim" > "$W/sim_screens.txt" 2> "$W/simulation.log"
 }
 run() { n=$1; shift; if "$@" 2> "$W/$n.err"; then echo "PASS  $n"; else echo "FAIL  $n"; echo "$n" >> "$W/failed"; fi; }
 
