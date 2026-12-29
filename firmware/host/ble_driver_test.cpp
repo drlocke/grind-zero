@@ -1,5 +1,5 @@
 // Runs the original scale driver of a machine (GaggiMate or Gaggiuino) against BleScale.cpp on the PC, over the
-// stand-in in host/fake. The drivers are not part of this repository; see README, "Test with the machine drivers".
+// stand-in in host/fake. The drivers are not part of this repository; see README, "Tests on a PC".
 #include <scales/weighmybru.h>
 
 #include "BleScale.h"
