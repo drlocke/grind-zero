@@ -189,7 +189,7 @@ for b in feet: x, y = b.bounds.mean(0)[:2]; dash(a, P(F((x, y, -13.0))), P(F((x,
 a.text(48, T2 + O - 1, "10×", fontsize=20, fontweight="bold", va="top")
 # 16 bezel
 a, O, P = step(16, "s16", [(g("shell"), W), (g("d_plate"), MET), (put(g("bezel"), (0, 0, 20)), DARK), (put(g("inlay"), (0, 0, 20)), W), (shims(), NEW), (g("d_oled"), GLASS)], -20, 42, tx=58, lines=[
-    "Right side up. Clean the glass. Thin double-sided tape on the back of the bezel,", "not over the window. Press the bezel into its recess while the cards are still in.", "Then pull out the 3 cards. The plate must move freely all round."])
+    "Right side up. Clean the glass. Thin double-sided tape on the back of the bezel,", "not over the window. Press the bezel into its recess while the cards are still in.", "Then pull out the 3 cards. The plate must move freely all round.", "Bezel already printed in (multicolor file)? Only clean the glass and pull out the cards."])
 for x in (-48, 48): arrow(a, P((x, -14, 29)), P((x, -14, 16)))
 for p, q in (((-62, 55, 11), (-79, 55, 11)), ((62, 66, 11), (79, 66, 11)), ((10, 112, 11), (10, 125, 11))): arrow(a, P(p), P(q))
 # 17 TPU
