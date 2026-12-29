@@ -1,0 +1,42 @@
+# Python
+.venv/
+__pycache__/
+*.pyc
+
+# easyeda2kicad / KiCad caches and backups
+.easyeda_cache/
+*-backups/
+*.kicad_prl
+fp-info-cache
+_autosave-*
+*.lck
+
+# Third-party datasheets (copyrighted; kept locally as review evidence, not versioned)
+datasheets/
+
+# Generated meshes / scratch
+*.stl.tmp
+.DS_Store
+
+# Stage 3 routing scratch (backups, DSN, logs, 3D export); the Freerouting session is versioned
+pcb/design/route_work/*
+!pcb/design/route_work/board.ses
+pcb/design_c/route_work/*
+!pcb/design_c/route_work/board.ses
+pcb/design_b/route_work/*
+!pcb/design_b/route_work/board.ses
+
+# Device backups contain WiFi credentials: never commit
+firmware/backup/
+firmware/.pio/
+
+# Local only: third-party datasheets, photos, old packages
+local/
+# 3D models of the parts come from the EasyEDA library, see pcb/README.md
+pcb/lib/grindzero.3dshapes/
+
+# Slicer leftovers
+cad/**/result.json
+
+# Web flasher: assembled by the workflow from the releases
+web/firmware/
