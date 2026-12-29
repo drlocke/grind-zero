@@ -1,0 +1,40 @@
+Variant C BOM, JLC API live 2026-12-04, 5 boards (unit price at the 5-board quantity, before attrition and minimum quantities)
+C105432    S8550                  x 1/board  basic    stock   398829  0.0169 USD  -> 0.08
+C11702     1k                     x 1/board  basic    stock 25193332  0.0010 USD  -> 0.01
+C15127     AO3401A                x 2/board  basic    stock  1335630  0.0794 USD  -> 0.79
+C15195     10nF                   x 1/board  basic    stock  6916125  0.0043 USD  -> 0.02
+C15220     BQ24073RGTR            x 1/board  EXTENDED stock     7537  2.2206 USD  -> 11.10
+C1525      100nF                  x 8/board  basic    stock 35389201  0.0021 USD  -> 0.08
+C1554      20pF C0G               x 2/board  basic    stock  1156913  0.0019 USD  -> 0.02
+C17168     0                      x 2/board  basic    stock 10341450  0.0011 USD  -> 0.01
+C19702     10uF 10V               x 9/board  basic    stock 10318168  0.0111 USD  -> 0.50
+C20917     AO3400A                x 2/board  basic    stock  1058033  0.0784 USD  -> 0.78
+C2286      red 0603               x 1/board  basic    stock  7742925  0.0077 USD  -> 0.04
+C25076     100                    x 1/board  basic    stock  8003194  0.0011 USD  -> 0.01
+C25092     22                     x 2/board  basic    stock  7725085  0.0010 USD  -> 0.01
+C25741     100k                   x 7/board  basic    stock  9796198  0.0013 USD  -> 0.05
+C25744     10k                    x 4/board  basic    stock 26019548  0.0010 USD  -> 0.02
+C25756     15k                    x 1/board  basic    stock  1497377  0.0011 USD  -> 0.01
+C25765     20k                    x 1/board  basic    stock  2887487  0.0010 USD  -> 0.01
+C25779     33k                    x 1/board  basic    stock  1813964  0.0031 USD  -> 0.02
+C25867     1.5k                   x 1/board  basic    stock  1373945  0.0018 USD  -> 0.01
+C25879     2.2k                   x 1/board  basic    stock  3491298  0.0011 USD  -> 0.01
+C25890     3.3k                   x 1/board  basic    stock  1634230  0.0011 USD  -> 0.01
+C25900     4.7k                   x 3/board  basic    stock 13877764  0.0012 USD  -> 0.02
+C25905     5.1k                   x 2/board  basic    stock  6004791  0.0008 USD  -> 0.01
+C26083     1M                     x 4/board  basic    stock  2603840  0.0011 USD  -> 0.02
+C2682616   MAX17048G+T10          x 1/board  EXTENDED stock    50195  1.9141 USD  -> 9.57
+C2765186   USB-C 16P              x 1/board  EXTENDED stock  1070074  0.0753 USD  -> 0.38
+C2827654   USBLC6-2SC6            x 1/board  EXTENDED stock   192497  0.0450 USD  -> 0.22
+C2934560   ESP32-C3-WROOM-02-N4   x 1/board  EXTENDED stock     4883  3.0449 USD  -> 15.22
+C32346     32.768kHz              x 1/board  basic    stock   488376  0.1484 USD  -> 0.74
+C36871     68k                    x 1/board  pref.ext stock   934949  0.0012 USD  -> 0.01
+C52923     1uF 25V                x 4/board  basic    stock  9449981  0.0057 USD  -> 0.11
+C6705483   HX711                  x 1/board  EXTENDED stock   194222  0.5064 USD  -> 2.53
+C68978     BAV70                  x 1/board  basic    stock   444872  0.0153 USD  -> 0.08
+C77131     NTC 10k B3380          x 1/board  EXTENDED stock   272375  0.0158 USD  -> 0.08
+C80628     XB5353A                x 1/board  EXTENDED stock     3494  0.0838 USD  -> 0.42
+C81598     1N4148W                x 1/board  basic    stock  3680709  0.0123 USD  -> 0.06
+C841192    RT9080-33GJ5           x 1/board  EXTENDED stock    20180  0.1189 USD  -> 0.59
+unique LCSC parts: 37; extended: 9; preferred extended: 1; placed parts per board: 75
+components for 5 boards: 43.64 USD (8.73 per board)

@@ -1,0 +1,42 @@
+LCSC       qty model                    package    library       stock    unit   cost  BOM
+C1525       40 CL05B104KO5NNNC          0402       basic      34914967  0.0021   0.08  100nF OK
+C52923      20 CL05A105KA5NQNC          0402       basic       9342418  0.0056   0.11  1uF 25V OK
+C19702      45 CL10A106KP8NNNC          0603       basic      10125718  0.0111   0.50  10uF 10V OK
+C15195       5 CL05B103KB5NNNC          0402       basic       6842846  0.0038   0.02  10nF OK
+C1554       10 0402CG200J500NT          0402       basic       1146358  0.0019   0.02  20pF C0G OK
+C2286        5 KT-0603R                 0603       basic       9476432  0.0077   0.04  red 0603 OK
+C68978       5 BAV70                    SOT-23     basic        443186  0.0153   0.08  BAV70 OK
+C81598       5 1N4148W                  SOD-123    basic       3642940  0.0123   0.06  1N4148W OK
+C2765186     5 TYPE-C 16PIN 2MD(073)    SMD        extended    1060879  0.0752   0.38  USB-C 16P OK
+C15127      10 AO3401A                  SOT-23     basic       1324460  0.0793   0.79  AO3401A OK
+C20917      10 AO3400A                  SOT-23     basic       1052532  0.0754   0.75  AO3400A OK
+C105432      5 S8550(RANGE:120-200)     SOT-23     basic        388432  0.0169   0.08  S8550 OK
+C25905      10 0402WGF5101TCE           0402       basic       5943780  0.0008   0.01  5.1k OK
+C25092      10 0402WGF220JTCE           0402       basic       7583161  0.0010   0.01  22 OK
+C25867       5 0402WGF1501TCE           0402       basic       1359976  0.0018   0.01  1.5k OK
+C25890       5 0402WGF3301TCE           0402       basic       1623661  0.0011   0.01  3.3k OK
+C25900      15 0402WGF4701TCE           0402       basic      13745307  0.0012   0.02  4.7k OK
+C36871       5 0402WGF6802TCE           0402       pref-ext     930744  0.0012   0.01  68k OK
+C25879       5 0402WGF2201TCE           0402       basic       3452282  0.0011   0.01  2.2k OK
+C25741      35 0402WGF1003TCE           0402       basic       9756577  0.0012   0.04  100k OK
+C25744      20 0402WGF1002TCE           0402       basic      26055106  0.0010   0.02  10k OK
+C25779       5 0402WGF3302TCE           0402       basic       1799262  0.0031   0.02  33k OK
+C11702       5 0402WGF1001TCE           0402       basic      25278630  0.0010   0.01  1k OK
+C26083      20 0402WGF1004TCE           0402       basic       3606631  0.0010   0.02  1M OK
+C25076       5 0402WGF1000TCE           0402       basic       8171973  0.0011   0.01  100 OK
+C17168      10 0402WGF0000TCE           0402       basic      10254730  0.0012   0.01  0 OK
+C25765       5 0402WGF2002TCE           0402       basic       2837461  0.0010   0.01  20k OK
+C25756       5 0402WGF1502TCE           0402       basic       1484185  0.0011   0.01  15k OK
+C77131       5 NCP15XH103F03RC          0402       extended     297514  0.0158   0.08  NTC 10k B3380 OK
+C2827654     5 USBLC6-2SC6              SOT-23-6   extended     190909  0.0449   0.22  USBLC6-2SC6 OK
+C15220       5 BQ24073RGTR              QFN-16-EP( extended       7493  1.7559   8.78  BQ24073RGTR OK
+C80628       5 XB5353A                  SOT-23-5   extended       3487  0.0837   0.42  XB5353A OK
+C2682616     5 MAX17048G+T10            DFN-8-EP(2 extended      49804  1.9131   9.57  MAX17048G+T10 OK
+C841192      5 RT9080-33GJ5             TSOT-23-5  extended      19932  0.1188   0.59  RT9080-33GJ5 OK
+C2934560     5 ESP32-C3-WROOM-02-N4     SMD,20x18m extended       4557  3.0433  15.22  ESP32-C3-WROOM-02-N4 OK
+C6705483     5 HX711                    SOP-16     extended     193322  0.5062   2.53  HX711 OK
+C32346       5 Q13FC13500004            SMD3215-2P basic        484681  0.1483   0.74  32.768kHz OK
+
+boards 5; unique parts 37; extended 9 (x 3 USD feeder fee in Economic PCBA), preferred extended 1 (no feeder fee [JLC rule, ASSUMED unchanged])
+component cost 41.26 USD (unit prices at the order quantity, before attrition/minimum buy extras)
+PASS

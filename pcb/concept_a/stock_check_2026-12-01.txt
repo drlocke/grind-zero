@@ -1,0 +1,32 @@
+C2913206  ESP32-S3-MINI-1-N8         Espressif Systems      SMD            EXT   stock    14489  1+:4.7248 10+:4.157 30+:3.8682
+C2980299  ESP32-S3-MINI-1U-N8        Espressif Systems      VFQFN-56-EP    EXT   stock     2262  1+:4.7511 10+:4.2571 30+:3.9617
+C15220    BQ24073RGTR                Texas Instruments      QFN-16-EP(3x3) EXT   stock     7648  1+:2.2238 10+:1.8791 30+:1.6641
+C2682616  MAX17048G+T10              Analog Devices Inc./Ma DFN-8-EP(2x2)  EXT   stock    29094  1+:1.9497 10+:1.7052 30+:1.5345
+C485517   TLV75733PDBVR              Texas Instruments      SOT-23-5       EXT   stock    29156  1+:0.199 50+:0.1527 150+:0.13
+C68978    BAV70                      Jiangsu Changjing Elec SOT-23         BASIC stock   487355  1+:0.0153 500+:0.0117 3000+:0.0101
+C351410   DW01A                      PUOLOP                 SOT-23-6L      EXT   stock    78420  1+:0.0376 200+:0.0293 600+:0.0245
+C908265   FS8205A                    FUXINSEMI              SOT-23-6L      EXT   stock    23674  1+:0.0719 100+:0.0586 300+:0.0519
+C15127    AO3401A                    Alpha & Omega Semicon  SOT-23         BASIC stock   747653  1+:0.0823 50+:0.0649 150+:0.056
+C20917    AO3400A                    Alpha & Omega Semicon  SOT-23         BASIC stock  1127033  1+:0.078 50+:0.0614 150+:0.0529
+C6705483  HX711                      Avia Semicon (Xiamen)  SOP-16         EXT   stock   196785  1+:0.5072 10+:0.3939 30+:0.3381
+C105432   S8550(RANGE:120-200)       Jiangsu Changjing Elec SOT-23         BASIC stock   413529  1+:0.017 500+:0.0135 3000+:0.0112
+C2827654  USBLC6-2SC6                TECH PUBLIC            SOT-23-6       EXT   stock   166472  1+:0.045 100+:0.0358 300+:0.0312
+C178259   SMF12A                     Shandong Jingdao Micro SOD-123FL      EXT   stock    41738  1+:0.0229 200+:0.0181 600+:0.0153
+C2765186  TYPE-C 16PIN 2MD(073)      SHOU HAN               SMD            EXT   stock  1125886  1+:0.0726 200+:0.058 1000+:0.0486
+C318884   TS-1187A-B-A-B             XKB Connection         SMD-4P,5.1x5.1 BASIC stock   557676  1+:0.0197 200+:0.015 600+:0.0129
+C125114   LTST-S270KRKT              Lite-On                SMD,1.6x1.2mm  EXT   stock    27693  1+:0.0345 200+:0.0276 600+:0.0238
+C25905    0402WGF5101TCE             UNI-ROYAL(Uniroyal Ele 0402           BASIC stock  4637876  1+:0.0008 1000+:0.0006 3000+:0.0005
+C25744    0402WGF1002TCE             UNI-ROYAL(Uniroyal Ele 0402           BASIC stock 28394932  1+:0.001 1000+:0.0007 3000+:0.0006
+C25741    0402WGF1003TCE             UNI-ROYAL(Uniroyal Ele 0402           BASIC stock 10425513  1+:0.0013 1000+:0.001 3000+:0.0008
+C26083    0402WGF1004TCE             UNI-ROYAL(Uniroyal Ele 0402           BASIC stock  2811926  1+:0.0011 1000+:0.0008 3000+:0.0007
+C25891    0402WGF3601TCE             UNI-ROYAL(Uniroyal Ele 0402           EXT   stock   436769  1+:0.0012 1000+:0.0009 3000+:0.0008
+C25867    0402WGF1501TCE             UNI-ROYAL(Uniroyal Ele 0402           BASIC stock  1426890  1+:0.0029 1000+:0.0023 3000+:0.0019
+C25765    0402WGF2002TCE             UNI-ROYAL(Uniroyal Ele 0402           BASIC stock  2994924  1+:0.001 1000+:0.0008 3000+:0.0006
+C25756    0402WGF1502TCE             UNI-ROYAL(Uniroyal Ele 0402           BASIC stock  1740015  1+:0.0011 1000+:0.0009 3000+:0.0007
+C25076    0402WGF1000TCE             UNI-ROYAL(Uniroyal Ele 0402           BASIC stock  8256129  1+:0.0011 1000+:0.0008 3000+:0.0007
+C11702    0402WGF1001TCE             UNI-ROYAL(Uniroyal Ele 0402           BASIC stock 26534671  1+:0.001 1000+:0.0008 3000+:0.0007
+C15195    CL05B103KB5NNNC            Samsung Electro-Mechan 0402           BASIC stock  4434773  1+:0.0043 1000+:0.0033 3000+:0.0028
+C1525     CL05B104KO5NNNC            Samsung Electro-Mechan 0402           BASIC stock 37105434  1+:0.0021 1000+:0.0016 3000+:0.0014
+C52923    CL05A105KA5NQNC            Samsung Electro-Mechan 0402           BASIC stock 10254246  1+:0.0047 1000+:0.0035 3000+:0.003
+C19702    CL10A106KP8NNNC            Samsung Electro-Mechan 0603           BASIC stock 11636533  1+:0.0111 200+:0.0084 600+:0.0072
+C25879    0402WGF2201TCE             UNI-ROYAL(Uniroyal Ele 0402           BASIC stock  3741302  1+:0.0011 1000+:0.0008 3000+:0.0007

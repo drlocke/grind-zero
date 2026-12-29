@@ -1,0 +1,74 @@
+(version 1)
+# GRIND ZERO variant C design rules (stage 3), JLCPCB 2-layer standard process (1.0 mm) with margin.
+# JLCPCB capabilities (jlcpcb.com/capabilities): trace/space >= 0.127 mm (5 mil), via drill >= 0.3 mm,
+# via diameter >= 0.5 mm (2-layer), annular ring >= 0.13 mm, hole-to-hole >= 0.5 mm, copper to routed edge >= 0.3 mm,
+# silkscreen line >= 0.153 mm, text height >= 1.0 mm.
+# Values below keep a margin over those minimums.
+
+(rule "JLC clearance"
+  (constraint clearance (min 0.15mm)))
+
+(rule "JLC track width"
+  (constraint track_width (min 0.15mm)))
+
+(rule "JLC via"
+  (constraint via_diameter (min 0.6mm))
+  (constraint hole_size (min 0.3mm)))
+
+(rule "JLC annular ring"
+  (constraint annular_width (min 0.15mm)))
+
+(rule "JLC hole to hole"
+  (constraint hole_to_hole (min 0.5mm)))
+
+(rule "JLC copper to edge"
+  (constraint edge_clearance (min 0.3mm)))
+
+(rule "JLC silkscreen"
+  (layer "?.Silkscreen")
+  (constraint silk_clearance (min 0.15mm)))
+
+# Power paths: cell, protection, charger IN/OUT/BAT, VBUS (<= 0.5 A, USB500). 0.5 mm class width; 0.4 mm outer 1 oz
+# carries ~1.1 A at 10 K rise (IPC-2221); neck-down to 0.25 mm at fine-pitch / SOT-23 pins only (widen_power.py).
+(rule "power nets"
+  (condition "A.hasNetclass('Power')")
+  (constraint track_width (min 0.25mm) (opt 0.5mm)))
+
+# 3V3 (<= 0.35 A peaks, ESP32-C3 Wi-Fi/BLE TX) and the LDO output: 0.4 mm class width, neck-down at pins.
+(rule "3V3 trunk"
+  (condition "A.hasNetclass('Supply3V3')")
+  (constraint track_width (min 0.2mm) (opt 0.4mm)))
+
+# BQ24073 RGT: variant C uses QFN-16...EP1.7C, the EasyEDA land pattern with the exposed-pad copper reduced from 1.8 to
+# 1.7 mm (package thermal pad 1.68 mm, TI SLUS810N): 0.225 mm from the pin ends to the exposed pad. Kept as a safety net.
+(rule "BQ24073 land pattern"
+  (condition "A.memberOfFootprint('U2') && B.memberOfFootprint('U2')")
+  (constraint clearance (min 0.15mm)))
+
+# USB-C receptacle (C2765186): the manufacturer's land pattern puts the GND pads A1B12/B1A12 0.18 mm from the
+# 0.7 mm locating-peg NPTHs (0.165 mm in the drawing with 0.65 mm holes) - below JLCPCB's 0.2 mm NPTH-to-copper
+# guideline. Kept as the manufacturer's pattern (both pads GND, no short possible); JLC's DFM check decides.
+(rule "USB-C peg holes"
+  (condition "A.memberOfFootprint('J1') && B.memberOfFootprint('J1')")
+  (constraint hole_clearance (min 0.15mm)))
+
+# Non-plated holes (M2 screw holes, USB-C pegs): KiCad checks NPTH against the edge-clearance rule (0.3 mm);
+# JLC allows copper >= 0.2 mm to an NPTH -> 0.25 mm for NPTH only.
+(rule "NPTH to copper"
+  (condition "A.Pad_Type == 'NPTH, mechanical' || B.Pad_Type == 'NPTH, mechanical'")
+  (constraint edge_clearance (min 0.25mm)))
+
+# Hand-soldered pads (wire pads J*, slide switch SW1, solder jumpers JP*) and the unprotected cell nets keep 0.5 mm
+# to the GND pours (room for the soldering iron, no bridge into the pour).
+(rule "hand-solder pads to pour"
+  (condition "A.Type == 'Pad' && ((A.memberOfFootprint('J*') && !A.memberOfFootprint('J1')) || A.memberOfFootprint('SW1') || A.memberOfFootprint('JP*')) && B.Type == 'Zone'")
+  (constraint clearance (min 0.5mm)))
+
+(rule "cell nets"
+  (condition "A.hasNetclass('Cell') && A.Type != 'Pad' && A.NetName != B.NetName")
+  (constraint clearance (min 0.3mm)))
+
+(rule "cell nets to pour"
+  (condition "A.hasNetclass('Cell') && B.Type == 'Zone'")
+  (constraint clearance (min 0.5mm)))
+

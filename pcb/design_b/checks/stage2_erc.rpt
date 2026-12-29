@@ -1,0 +1,18 @@
+ERC report (2026-12-04T02:07:37, Encoding UTF8)
+Report includes: Errors, Warnings, Exclusions
+
+***** Sheet /
+
+***** Sheet /Battery, protection, charger and switch/
+
+***** Sheet /ESP32-S3 SuperMini and pads/
+
+***** Sheet /HX711 load-cell ADC/
+
+ ** ERC messages: 0  Errors 0  Warnings 0
+
+ ** Ignored checks:
+    - Global label only appears once in the schematic
+    - Four connection points are joined together
+    - SPICE model issue
+    - Assigned footprint doesn't match footprint filters

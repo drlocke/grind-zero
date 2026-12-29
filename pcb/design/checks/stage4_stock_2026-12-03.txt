@@ -1,0 +1,32 @@
+LCSC      qty x5 model                     package           lib       pref  stock     minBuy  BOM comment
+C52923       20 CL05A105KA5NQNC           0402              basic     F     9587042   1       1uF 25V  OK
+C19702       55 CL10A106KP8NNNC           0603              basic     F     10469657  1       10uF 10V  OK
+C1525        40 CL05B104KO5NNNC           0402              basic     F     36065312  1       100nF  OK
+C15195        5 CL05B103KB5NNNC           0402              basic     F     7193082   1       10nF  OK
+C178259       5 SMF12A                    SOD-123FL         expand    F     41172     1       SMF12A  OK
+C125114       5 LTST-S270KRKT             SMD,1.6x1.2mm     expand    F     27595     1       red side-view  OK
+C68978       10 BAV70                     SOT-23            basic     F     453354    1       BAV70  OK
+C2765186      5 TYPE-C 16PIN 2MD(073)     SMD               expand    F     1092887   1       USB-C 16P  OK
+C20917       20 AO3400A                   SOT-23            basic     F     1082036   1       AO3400A  OK
+C15127       15 AO3401A                   SOT-23            basic     F     1296355   1       AO3401A  OK
+C908265       5 FS8205A                   SOT-23-6L         expand    F     23387     1       FS8205A  OK
+C105432       5 S8550(RANGE:120-200)      SOT-23            basic     F     401916    1       S8550  OK
+C25905       10 0402WGF5101TCE            0402              basic     F     6387107   1       5.1k  OK
+C25867        5 0402WGF1501TCE            0402              basic     F     1399818   1       1.5k  OK
+C25891       10 0402WGF3601TCE            0402              expand    F     424085    1       3.6k  OK
+C25741       75 0402WGF1003TCE            0402              basic     F     10084181  1       100k  OK
+C36871        5 0402WGF6802TCE            0402              expand    T     954138    1       68k  OK
+C25744       30 0402WGF1002TCE            0402              basic     F     26853485  1       10k  OK
+C26083       40 0402WGF1004TCE            0402              basic     F     2671432   1       1M  OK
+C11702       10 0402WGF1001TCE            0402              basic     F     25588169  1       1k  OK
+C25879       10 0402WGF2201TCE            0402              basic     F     3582279   1       2.2k  OK
+C25765        5 0402WGF2002TCE            0402              basic     F     2918941   1       20k  OK
+C25756        5 0402WGF1502TCE            0402              basic     F     1529975   1       15k  OK
+C318884      10 TS-1187A-B-A-B            SMD-4P,5.1x5.1mm  basic     F     522322    1       RESET  OK
+C2827654      5 USBLC6-2SC6               SOT-23-6          expand    F     202209    1       USBLC6-2SC6  OK
+C15220        5 BQ24073RGTR               QFN-16-EP(3x3)    expand    F     7569      1       BQ24073RGTR  OK
+C351410       5 DW01A                     SOT-23-6L         expand    F     76217     1       DW01A  OK
+C2682616      5 MAX17048G+T10             DFN-8-EP(2x2)     expand    F     40020     1       MAX17048G+T10  OK
+C485517       5 TLV75733PDBVR             SOT-23-5          expand    F     61526     1       TLV75733P  OK
+C2913206      5 ESP32-S3-MINI-1-N8        SMD               expand    F     13850     1       ESP32-S3-MINI-1-N8  OK
+C6705483      5 HX711                     SOP-16            expand    F     194822    1       HX711  OK

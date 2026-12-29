@@ -1,0 +1,2 @@
+# connections Freerouting leaves open in the stored session (route_work/board.ses), routed by fix_route.py
+# (format: NET REF PAD [width], or "rip NET"); none for the current session

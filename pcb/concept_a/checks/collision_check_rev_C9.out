@@ -1,0 +1,68 @@
+=== rev. C9 model, tongue narrowing 0.15 mm/side, chamfer tangent ===
+cell803040               x base        cl=0.0: vol    0.0200 bounds [[87.03, 63.55, 1.6], [88.0, 88.0, 1.6]]  (beyond seat/fit)
+cell803040               x base        cl=0.3: vol    0.0262 bounds [[87.03, 63.55, 1.6], [88.3, 88.0, 1.6]]  (beyond seat/fit)
+PCM_4.8                  x base        cl=0.0: vol    0.0509 bounds [[62.53, 48.25, 1.6], [88.0, 50.25, 1.6]]  (beyond seat/fit)
+PCM_4.8                  x base        cl=0.3: vol    0.0515 bounds [[62.53, 48.25, 1.6], [88.3, 50.25, 1.6]]  (beyond seat/fit)
+PCM_1.3_underPCB         x base        cl=0.0: vol    0.0501 bounds [[62.53, 48.25, 1.6], [87.6, 50.25, 1.6]]  (beyond seat/fit)
+PCM_1.3_underPCB         x base        cl=0.3: vol    0.0507 bounds [[62.53, 48.25, 1.6], [87.9, 50.25, 1.6]]  (beyond seat/fit)
+ecig                     x base        cl=0.0: vol    0.0314 bounds [[63.6, 96.1, 1.6], [80.6, 97.95, 1.6]]  (beyond seat/fit)
+ecig                     x base        cl=0.3: vol    0.0352 bounds [[63.3, 96.1, 1.6], [80.9, 98.1, 1.6]]  (beyond seat/fit)
+switch                   x base        cl=0.3: vol   20.4807 bounds [[90.3, 64.65, 4.0], [94.5, 73.85, 7.8]]  (beyond seat/fit)
+PCB+0.3 vs base (w/o posts+bridges) vol 0.0 
+PCB vs posts+bridges (contact expected, ~0) 0.3617
+cap x lid 0.0082 [[95.32, 19.55, 4.9], [95.33, 20.0, 8.87]]
+cap x base 0.0 
+lid x base 0.0 
+tongue vs U-slot side gap per side: 0.15 | cap (usb2d -0.05) bottom z 2.23 tongue top z 2.18
+ring top under tab 2.2 -> gap to PCB underside 3.2: 1.0 | to modelled fillet bottom 2.7: 0.5
+tongue YZ section n=0.15: parts < 0.42 mm wide: area 0.128 mm2, z 1.60..2.97, chamfer top z 2.967
+   n=0.15 layer z 2.55: free-standing strip widths [0.417, 0.417] mm < 0.42
+   n=0.15 layer z 2.65: free-standing strip widths [0.317, 0.317] mm < 0.42
+   n=0.15 layer z 2.75: free-standing strip widths [0.217, 0.217] mm < 0.42
+   n=0.15 layer z 2.85: free-standing strip widths [0.117, 0.117] mm < 0.42
+   n=0.15 layer z 2.95: free-standing strip widths [0.017, 0.017] mm < 0.42
+tongue YZ section n=0.2: parts < 0.42 mm wide: area 0.128 mm2, z 1.60..2.92, chamfer top z 2.917
+   n=0.2 layer z 2.55: free-standing strip widths [0.367, 0.367] mm < 0.42
+   n=0.2 layer z 2.65: free-standing strip widths [0.267, 0.267] mm < 0.42
+   n=0.2 layer z 2.75: free-standing strip widths [0.167, 0.167] mm < 0.42
+   n=0.2 layer z 2.85: free-standing strip widths [0.067, 0.067] mm < 0.42
+chamfer n=0.15 vs cap section: overlap area 0.0000 mm2, min gap 0.050 mm
+chamfer n=0.2 vs cap section: overlap area 0.0000 mm2, min gap 0.050 mm
+notch back wall (lid wall 2.0 - depth 1.5): 0.5 mm; with rib (z>=4.9, y 14.5-20): 1.525 mm
+rib bottom z 4.9 vs restored ring top z 4.6: 0.3 | rib y end 20.0 vs USB shell y 21.53: 1.53 | rib x 94.3 vs head2 edge x 92.10000000000001
+   lid wall thickness along x at y 15.5: z4.6:2.0  z4.9:2.0  z5.8:2.88  z7.0:3.02
+   lid wall thickness along x at y 17.0: z4.6:1.75  z4.9:1.45  z5.8:2.46  z7.0:2.81
+   lid wall thickness along x at y 18.5: z4.6:1.12  z4.9:1.01  z5.8:2.03  z7.0:2.19
+   lid wall thickness along x at y 19.4: z4.6:0.75  z4.9:0.75  z5.8:1.78  z7.0:1.81
+head0: inside PCB True, to PCB edge 0.300, to OLED pads 29.136, to BAT pads 21.541, to LED land 33.426
+head1: inside PCB True, to PCB edge 0.300, to OLED pads 0.900, to BAT pads 0.800, to LED land 7.581
+head2: inside PCB True, to PCB edge 0.400, to OLED pads 13.100, to BAT pads 22.748, to LED land 13.334
+PCB hole0 web to routed edge 1.100
+PCB hole1 web to routed edge 1.100
+PCB hole2 web to routed edge 1.200
+BAT pads to head1 keep-out d4.4: 0.5
+LED land to tab edge y36.0: 0.55 to x95.0: 0.3
+light hole edge to U-slot edge (web): 0.8
+pad zone LOAD CELL : to routed edge 0.300  to rear edge y46.5 0.50  to allowed tab zones 5.52  OK
+pad zone TOUCH T   : to routed edge 1.150  to rear edge y46.5 32.00  to allowed tab zones 1.15  OK
+pad zone TOUCH P   : to routed edge 1.150  to rear edge y46.5 32.00  to allowed tab zones 1.15  OK
+pad zone OLED      : to routed edge 0.300  to rear edge y46.5 5.00  to allowed tab zones 11.90  OK
+pad zone SW        : to routed edge 0.500  to rear edge y46.5 0.50  to allowed tab zones 0.50  OK
+pad zone NTC       : to routed edge 0.500  to rear edge y46.5 0.50  to allowed tab zones 0.71  OK
+pad zone UART      : to routed edge 0.640  to rear edge y46.5 25.70  to allowed tab zones 6.65  OK
+pad zone BOOT      : to routed edge 0.400  to rear edge y46.5 19.80  to allowed tab zones 12.75  OK
+pad zone RESET     : to routed edge 13.700  to rear edge y46.5 16.50  to allowed tab zones 16.50  OK
+pad zone BAT       : to routed edge 0.500  to rear edge y46.5 0.50  to allowed tab zones 0.71  OK
+pad zone LED       : to routed edge 0.300  to rear edge y46.5 11.05  to allowed tab zones 18.71  OK
+PCM_1.3 (x<=87.6) to post1 d4.5: 0.35
+post0 ray hits z [0.0, 0.9]  -> floor below pilot 0.9
+post1 ray hits z [0.0, 0.9]  -> floor below pilot 0.9
+post2 ray hits z [0.0, 0.9]  -> floor below pilot 0.9
+--- n=0.2 diff: only header/gap line ---
+[corner chamfer variant] tongue YZ section n=0.15: parts < 0.42 mm wide: area 0.128 mm2, z 1.60..3.63, chamfer top z 3.630
+[corner chamfer variant]    n=0.15 layer z 3.25: free-standing strip widths [0.38, 0.38] mm < 0.42
+[corner chamfer variant]    n=0.15 layer z 3.35: free-standing strip widths [0.28, 0.28] mm < 0.42
+[corner chamfer variant]    n=0.15 layer z 3.45: free-standing strip widths [0.18, 0.18] mm < 0.42
+[corner chamfer variant]    n=0.15 layer z 3.55: free-standing strip widths [0.08, 0.08] mm < 0.42
+[corner chamfer variant] tongue YZ section n=0.2: parts < 0.42 mm wide: area 0.128 mm2, z 1.60..3.58, chamfer top z 3.580
+[corner chamfer variant] cap x base 2.1559 [[95.33, 19.65, 2.23], [97.2, 32.35, 3.63]]

@@ -1,0 +1,22 @@
+ERC report (2026-12-05T17:59:13, Encoding UTF8)
+Report includes: Errors, Warnings, Exclusions
+
+***** Sheet /
+
+***** Sheet /USB input, charger and auto-on/
+
+***** Sheet /Battery, protection and fuel gauge/
+
+***** Sheet /3.3 V LDO and slide switch/
+
+***** Sheet /ESP32-C3 module and pads/
+
+***** Sheet /HX711 load-cell ADC/
+
+ ** ERC messages: 0  Errors 0  Warnings 0
+
+ ** Ignored checks:
+    - Global label only appears once in the schematic
+    - Four connection points are joined together
+    - SPICE model issue
+    - Assigned footprint doesn't match footprint filters

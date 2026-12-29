@@ -1,0 +1,60 @@
+(version 1)
+# GRIND ZERO variant B design rules (stage 3), JLCPCB 2-layer standard process (1.0 mm) with margin.
+# JLCPCB capabilities (jlcpcb.com/capabilities): trace/space >= 0.127 mm (5 mil), via drill >= 0.3 mm,
+# via diameter >= 0.5 mm (2-layer), annular ring >= 0.13 mm, hole-to-hole >= 0.5 mm, copper to routed edge >= 0.3 mm,
+# silkscreen line >= 0.153 mm, text height >= 1.0 mm.
+# Values below keep a margin over those minimums.
+
+(rule "JLC clearance"
+  (constraint clearance (min 0.15mm)))
+
+(rule "JLC track width"
+  (constraint track_width (min 0.15mm)))
+
+(rule "JLC via"
+  (constraint via_diameter (min 0.6mm))
+  (constraint hole_size (min 0.3mm)))
+
+(rule "JLC annular ring"
+  (constraint annular_width (min 0.15mm)))
+
+(rule "JLC hole to hole"
+  (constraint hole_to_hole (min 0.5mm)))
+
+(rule "JLC copper to edge"
+  (constraint edge_clearance (min 0.3mm)))
+
+(rule "JLC silkscreen"
+  (layer "?.Silkscreen")
+  (constraint silk_clearance (min 0.15mm)))
+
+# Power paths: cell, protection, chargers, SYS, VBUS (<= 0.5 A; switch-on inrush ~0.1 A with the C12 soft start).
+# 0.4 mm outer-layer 1 oz copper carries ~1.1 A at 10 K rise (IPC-2221); neck-down to 0.25 mm at SOT-23/ESOP pins only.
+# 3V3 and AVDD: HX711 + OLED + touch only (the ESP32 is fed by the SuperMini's own LDO): 0.25 mm.
+(rule "power nets"
+  (condition "A.hasNetclass('Power')")
+  (constraint track_width (min 0.25mm) (opt 0.4mm)))
+
+(rule "3V3 trunk"
+  (condition "A.hasNetclass('Supply3V3')")
+  (constraint track_width (min 0.2mm) (opt 0.25mm)))
+
+# Non-plated holes (M2 screw holes, SuperMini USB-leg clearance holes): JLC allows copper >= 0.2 mm to an NPTH;
+# KiCad checks NPTH against the edge-clearance rule (0.3 mm) -> 0.25 mm for NPTH only.
+(rule "NPTH to copper"
+  (condition "A.Pad_Type == 'NPTH, mechanical' || B.Pad_Type == 'NPTH, mechanical'")
+  (constraint edge_clearance (min 0.25mm)))
+
+# Hand-soldered pads (wire pads J*, SuperMini castellations and B+/B- pads, solder jumper JP1) and the unprotected cell
+# nets keep 0.5 mm to the GND pours (review B3-R1/R3: room for the soldering iron, no bridge into the pour).
+(rule "hand-solder pads to pour"
+  (condition "A.Type == 'Pad' && (A.memberOfFootprint('J*') || A.memberOfFootprint('U3') || A.memberOfFootprint('JP1')) && B.Type == 'Zone'")
+  (constraint clearance (min 0.5mm)))
+
+(rule "cell nets"
+  (condition "A.hasNetclass('Cell') && A.Type != 'Pad' && A.NetName != B.NetName")
+  (constraint clearance (min 0.3mm)))
+
+(rule "cell nets to pour"
+  (condition "A.hasNetclass('Cell') && B.Type == 'Zone'")
+  (constraint clearance (min 0.5mm)))

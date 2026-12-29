@@ -1,0 +1,21 @@
+LCSC       qty model                    package    library       stock    unit   cost  BOM
+C1525       40 CL05B104KO5NNNC          0402       basic      35834729  0.0021   0.08  100nF OK
+C19702      20 CL10A106KP8NNNC          0603       basic      10619294  0.0111   0.22  10uF 10V OK
+C8598        5 B5819W SL                SOD-123    basic       1982038  0.0236   0.12  B5819W OK
+C15127      10 AO3401A                  SOT-23     basic       1363265  0.0822   0.82  AO3401A OK
+C105432      5 S8550(RANGE:120-200)     SOT-23     basic        400233  0.0169   0.08  S8550 OK
+C20917       5 AO3400A                  SOT-23     basic       1082778  0.0754   0.38  AO3400A OK
+C26083      30 0402WGF1004TCE           0402       basic       2660735  0.0011   0.03  1M OK
+C25076       5 0402WGF1000TCE           0402       basic       8227566  0.0011   0.01  100 OK
+C25744      10 0402WGF1002TCE           0402       basic      26832048  0.0010   0.01  10k OK
+C25900      15 0402WGF4701TCE           0402       basic      14090359  0.0012   0.02  4.7k OK
+C25741      30 0402WGF1003TCE           0402       basic      10058275  0.0013   0.04  100k OK
+C25765       5 0402WGF2002TCE           0402       basic       2907074  0.0010   0.01  20k OK
+C25756       5 0402WGF1502TCE           0402       basic       1519940  0.0011   0.01  15k OK
+C80628       5 XB5353A                  SOT-23-5   extended       3494  0.0838   0.42  XB5353A OK
+C16581       5 TP4056-42-ESOP8          ESOP-8     pref-ext      45738  0.1838   0.92  TP4056 OK
+C6705483     5 HX711                    SOP-16     extended     194772  0.5064   2.53  HX711 OK
+
+boards 5; unique parts 16; extended 2 (x 3 USD feeder fee in Economic PCBA), preferred extended 1 (no feeder fee [JLC rule, ASSUMED unchanged])
+component cost 5.69 USD (unit prices at the order quantity, before attrition/minimum buy extras)
+PASS

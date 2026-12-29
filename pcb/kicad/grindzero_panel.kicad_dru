@@ -1,0 +1,66 @@
+(version 1)
+# GRIND ZERO custom design rules (stage 3), JLCPCB 4-layer standard process (1.0 mm) with margin.
+# JLCPCB capabilities (jlcpcb.com/capabilities): trace/space >= 0.127 mm (5 mil), via drill >= 0.3 mm,
+# via diameter >= 0.5 mm (2-layer), annular ring >= 0.13 mm, hole-to-hole >= 0.5 mm, copper to routed edge >= 0.3 mm,
+# silkscreen line >= 0.153 mm, text height >= 1.0 mm.
+# Values below keep a margin over those minimums.
+
+(rule "JLC clearance"
+  (constraint clearance (min 0.15mm)))
+
+(rule "JLC track width"
+  (constraint track_width (min 0.15mm)))
+
+(rule "JLC via"
+  (constraint via_diameter (min 0.6mm))
+  (constraint hole_size (min 0.3mm)))
+
+(rule "JLC annular ring"
+  (constraint annular_width (min 0.15mm)))
+
+(rule "JLC hole to hole"
+  (constraint hole_to_hole (min 0.5mm)))
+
+(rule "JLC copper to edge"
+  (constraint edge_clearance (min 0.3mm)))
+
+(rule "JLC silkscreen"
+  (layer "?.Silkscreen")
+  (constraint silk_clearance (min 0.15mm)))
+
+# Power paths: charger IN/OUT/BAT, battery and protection path (<= 0.5 A).
+# 0.3 mm outer-layer 1 oz copper carries ~0.9 A at 10 K rise (IPC-2221); 0.3 mm also fits the 0.5 mm-pitch
+# BQ24073 QFN pins with 0.22 mm to the neighbour pad. Neck-down to 0.25 mm is allowed at fine-pitch pins only.
+# 3V3 (<= 0.35 A peak, ESP32 Wi-Fi TX): 0.2 mm, i.e. ~0.7 A outer 1 oz / ~0.45 A inner 0.5 oz at 10 K rise (IPC-2221). The battery/GND path additionally uses copper pours.
+(rule "power nets"
+  (condition "A.hasNetclass('Power')")
+  (constraint track_width (min 0.25mm) (opt 0.3mm)))
+
+(rule "3V3 trunk"
+  (condition "A.hasNetclass('Supply3V3')")
+  (constraint track_width (min 0.2mm) (opt 0.25mm)))
+
+# USB 2.0 full speed: no impedance control needed at 12 Mbit/s, keep the pair together
+(rule "USB pair"
+  (condition "A.hasNetclass('USB')")
+  (constraint track_width (min 0.2mm) (opt 0.25mm)))
+
+# No copper under the module antenna (the antenna overhangs the board edge anyway)
+
+# USB-C receptacle (C2765186): the manufacturer's land pattern puts the VBUS/GND pads 0.18-0.22 mm from the
+# locating-peg NPTHs. JLCPCB allows NPTH to copper >= 0.2 mm when drilled before plating; accepted for this part.
+(rule "USB-C peg holes"
+  (condition "A.memberOfFootprint('J1') && B.memberOfFootprint('J1')")
+  (constraint hole_clearance (min 0.15mm)))
+
+# BQ24073 exposed-pad thermal vias: 0.3/0.45 mm (JLC 4-layer standard via 0.3 mm hole / 0.45 mm pad), 4 vias in the pad
+(rule "U2 thermal vias"
+  (condition "A.Type == 'Via' && A.NetName == 'GND' && A.insideCourtyard('U2')")
+  (constraint via_diameter (min 0.45mm))
+  (constraint annular_width (min 0.075mm))
+  (constraint hole_to_hole (min 0.4mm)))
+
+# Panel only: mouse-bite holes 0.6 mm at 1.0 mm pitch (JLC mouse-bite guide: 0.35-0.4 mm web between holes)
+(rule "mouse bites"
+  (condition "A.memberOfFootprint('TAB_*') && B.memberOfFootprint('TAB_*')")
+  (constraint hole_to_hole (min 0.35mm)))

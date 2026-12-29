@@ -1,0 +1,4 @@
+(sym_lib_table
+  (version 7)
+  (lib (name "grindzero_b_sch")(type "KiCad")(uri "${KIPRJMOD}/../lib/grindzero_b_sch.kicad_sym")(options "")(descr "GRIND ZERO generated symbols"))
+)
